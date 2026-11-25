@@ -1,0 +1,9 @@
+- [ ] Matches task brief and acceptance criteria
+- [ ] `pnpm check` green
+- [ ] Reused existing components/hooks; no duplication
+- [ ] Patterns per rule 02; tokens only; rounded-sm
+- [ ] All states handled (loading/empty/error); a11y checked
+- [ ] Metadata/schema updated (pages)
+- [ ] Zod validation + authz + no PII logging (server code)
+- [ ] Tests added/updated
+- [ ] Memory updated

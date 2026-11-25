@@ -1,0 +1,12 @@
+# Security (PII: CNIC, passport, DOB)
+- Zod-validate all inputs on the server; reject unknown keys (`.strict()`).
+- Authorize on the server for every admin action (role check), never only in UI.
+- Rate-limit forms and login; Turnstile + honeypot on public forms.
+- Encrypt CNIC and passport fields at rest (AES-256-GCM, key from secrets manager).
+- Uploads: allowlist MIME/size, random keys, private bucket, short-lived presigned URLs.
+- Never log PII or tokens. Mask in admin lists (e.g. `42101-*******-3`).
+- Security headers + strict CSP in `next.config`; cookies `httpOnly`, `secure`, `sameSite=lax`.
+- Prisma only; no raw SQL with string interpolation.
+- No secrets in code or client bundle; only `NEXT_PUBLIC_*` is public.
+- Retention: auto-delete uploaded documents after the agreed period.
+- Any new endpoint needs a security-engineer review before merge.

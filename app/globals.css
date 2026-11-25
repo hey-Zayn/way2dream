@@ -1,26 +1,106 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/Fonts/WEB/fonts/Switzer-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/Fonts/WEB/fonts/Switzer-VariableItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand palette */
+  --color-navy-900: #0b1f4b;
+  --color-blue-600: #1d4ed8;
+  --color-blue-700: #1e40af;
+  --color-sky-50: #eaf2ff;
+  --color-accent-500: #f59e0b;
+  --color-slate-600: #475569;
+  --color-slate-200: #e2e8f0;
+
+  /* Partner logo colors */
+  --color-logo-upwork: #6fda44;
+  --color-logo-microsoft: #5e5e5e;
+  --color-logo-microsoft-red: #f25022;
+  --color-logo-microsoft-green: #7fba00;
+  --color-logo-microsoft-blue: #00a4ef;
+  --color-logo-microsoft-yellow: #ffb900;
+  --color-logo-shopify: #212326;
+  --color-logo-google-blue: #4285f4;
+  --color-logo-google-red: #ea4335;
+  --color-logo-google-yellow: #fbbc05;
+  --color-logo-google-green: #34a853;
+  --color-logo-monday: #2b2c34;
+  --color-logo-monday-red: #ff3d57;
+  --color-logo-monday-yellow: #ffcb00;
+  --color-logo-monday-green: #00ca72;
+  --color-logo-productboard: #2d3142;
+  --color-logo-productboard-orange: #f5a623;
+  --color-logo-productboard-red: #e63946;
+
+  /* Semantic palette */
+  --color-primary: var(--color-blue-600);
+  --color-primary-hover: var(--color-blue-700);
+  --color-primary-foreground: #ffffff;
+  --color-heading: var(--color-navy-900);
+  --color-body: var(--color-slate-600);
+  --color-border: var(--color-slate-200);
+  --color-surface-soft: var(--color-sky-50);
+  --color-cta: var(--color-accent-500);
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+
+  /* shadcn-compatible semantic aliases */
+  --color-background: #ffffff;
+  --color-foreground: var(--color-body);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-heading);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-heading);
+  --color-secondary: var(--color-surface-soft);
+  --color-secondary-foreground: var(--color-heading);
+  --color-muted: var(--color-surface-soft);
+  --color-muted-foreground: var(--color-body);
+  --color-accent: var(--color-surface-soft);
+  --color-accent-foreground: var(--color-heading);
+  --color-destructive: var(--color-danger);
+  --color-input: #ffffff;
+  --color-ring: var(--color-blue-600);
+
+  /* Typography */
+  --font-heading: "Switzer", system-ui, sans-serif;
+  --font-body: "Switzer", system-ui, sans-serif;
+  --font-sans: "Switzer", system-ui, sans-serif;
+
+  /* One radius scale: use rounded-sm in components. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    @apply font-body;
+  }
+
+  body {
+    @apply bg-background font-body text-foreground;
+  }
 }
