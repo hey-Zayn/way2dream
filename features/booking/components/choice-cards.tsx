@@ -3,13 +3,16 @@
 import { Controller, useFormContext } from "react-hook-form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { BookingFormValues } from "@/features/booking/types";
+import type { LucideIcon } from "lucide-react";
+import type { FormControlProps } from "@/features/booking/components/form-field";
 
 type ChoiceCardsProps = {
   name: keyof BookingFormValues;
-  options: readonly { value: string; label: string; description?: string }[];
-};
+  options: readonly { value: string; label: string; description?: string; icon?: LucideIcon }[];
+  booleanValues?: boolean;
+} & Partial<FormControlProps>;
 
-export function ChoiceCards({ name, options }: ChoiceCardsProps) {
+export function ChoiceCards({ name, options, booleanValues = false, id, ...aria }: ChoiceCardsProps) {
   const { control } = useFormContext<BookingFormValues>();
   return (
     <Controller
@@ -17,18 +20,21 @@ export function ChoiceCards({ name, options }: ChoiceCardsProps) {
       control={control}
       render={({ field }) => (
         <RadioGroup
-          value={field.value as string | undefined}
-          onValueChange={field.onChange}
-          className="grid gap-3 sm:grid-cols-3"
+          value={booleanValues ? String(field.value) : (field.value as string | undefined)}
+          onValueChange={(value) => field.onChange(booleanValues ? value === "true" : value)}
+          id={id}
+          {...aria}
+          className="grid gap-3 sm:grid-cols-2"
         >
           {options.map((option) => (
             <label
               key={option.value}
               htmlFor={`${name}-${option.value}`}
-              className="flex min-h-20 cursor-pointer gap-3 rounded-card border border-border bg-surface-soft p-4 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5"
+              className="flex min-h-14 cursor-pointer items-start gap-3 rounded-media border border-border bg-surface-soft p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5"
             >
               <RadioGroupItem id={`${name}-${option.value}`} value={option.value} className="mt-0.5" />
-              <span className="grid gap-1">
+              <span className="grid min-w-0 gap-1">
+                {option.icon ? <option.icon className="size-5 text-primary" aria-hidden="true" /> : null}
                 <span className="text-sm font-semibold text-heading">{option.label}</span>
                 {option.description ? (
                   <span className="text-xs leading-relaxed text-body">{option.description}</span>

@@ -96,6 +96,8 @@
   --shadow-cta: 0 0.75rem 1.5rem -0.75rem rgb(11 94 215 / 0.45);
   --text-display: clamp(3rem, 7vw, 6rem);
   --text-display--line-height: 0.98;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-h1--line-height: 1.1;
   --text-h2: clamp(2rem, 4vw, 3.25rem);
   --text-h2--line-height: 1.08;
   --text-h3: clamp(1.5rem, 2.5vw, 2rem);

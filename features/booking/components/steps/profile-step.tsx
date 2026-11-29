@@ -1,12 +1,11 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import { Controller } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
-import { FormField } from "@/features/booking/components/form-field";
+import { FormField, FormFieldset } from "@/features/booking/components/form-field";
 import { SelectField } from "@/features/booking/components/select-field";
+import { ChoiceCards } from "@/features/booking/components/choice-cards";
 import { StepHeading } from "@/features/booking/components/step-heading";
 import { fieldError } from "@/features/booking/components/field-error";
 import { incomeRanges } from "@/config/booking";
@@ -16,12 +15,11 @@ export function ProfileStep() {
   const {
     register,
     watch,
-    control,
     formState: { errors },
   } = useFormContext<BookingFormValues>();
   const hasRefusal = watch("hasRefusal");
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-y-6">
       <StepHeading
         step={4}
         title="Share your profile"
@@ -29,38 +27,37 @@ export function ProfileStep() {
       />
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField id="occupation" label="Occupation" error={fieldError(errors, "occupation")}>
-          <Input id="occupation" {...register("occupation")} />
+          {(props) => <Input {...props} {...register("occupation")} />}
         </FormField>
-        <FormField id="employer" label="Employer" hint="Optional" error={fieldError(errors, "employer")}>
-          <Input id="employer" {...register("employer")} />
+        <FormField id="employer" label="Employer (optional)" error={fieldError(errors, "employer")}>
+          {(props) => <Input {...props} {...register("employer")} />}
         </FormField>
         <FormField id="incomeRange" label="Monthly income range" error={fieldError(errors, "incomeRange")}>
-          <SelectField name="incomeRange" placeholder="Choose a range" options={incomeRanges} />
+          {(props) => <SelectField name="incomeRange" placeholder="Choose a range" options={incomeRanges} {...props} />}
         </FormField>
-        <FormField
-          id="previousTravel"
-          label="Previous travel"
-          hint="Optional"
-          error={fieldError(errors, "previousTravel")}
-        >
-          <Textarea id="previousTravel" rows={3} {...register("previousTravel")} />
+        <FormField id="previousTravel" label="Previous travel (optional)" error={fieldError(errors, "previousTravel")}>
+          {(props) => <Textarea rows={3} {...props} {...register("previousTravel")} />}
         </FormField>
         <div className="sm:col-span-2">
-          <Controller
-            name="hasRefusal"
-            control={control}
-            render={({ field }) => (
-              <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-pill border border-border bg-surface-soft px-4 text-sm font-semibold text-heading">
-                <Checkbox checked={field.value} onCheckedChange={(checked) => field.onChange(checked === true)} /> Have
-                you had a previous visa refusal?
-              </label>
-            )}
-          />
+          <FormFieldset id="hasRefusal" legend="Previous visa refusal" error={fieldError(errors, "hasRefusal")}>
+            <ChoiceCards
+              name="hasRefusal"
+              booleanValues
+              options={[
+                { value: "false", label: "No previous refusal", description: "Continue with your current profile." },
+                {
+                  value: "true",
+                  label: "Yes, I have a refusal",
+                  description: "We will ask for a little more context.",
+                },
+              ]}
+            />
+          </FormFieldset>
         </div>
         {hasRefusal ? (
           <div className="sm:col-span-2">
             <FormField id="refusalDetails" label="Refusal details" error={fieldError(errors, "refusalDetails")}>
-              <Textarea id="refusalDetails" rows={4} {...register("refusalDetails")} />
+              {(props) => <Textarea rows={4} {...props} {...register("refusalDetails")} />}
             </FormField>
           </div>
         ) : null}

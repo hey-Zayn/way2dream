@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
 
+export type FormControlProps = {
+  id: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: boolean;
+};
+
 type FormFieldProps = {
   id: string;
   label: string;
   hint?: string;
   error?: string;
-  children: ReactNode;
+  children: (props: FormControlProps) => ReactNode;
 };
 
 export function FormField({ id, label, hint, error, children }: FormFieldProps) {
@@ -20,14 +26,46 @@ export function FormField({ id, label, hint, error, children }: FormFieldProps) 
           {hint}
         </p>
       ) : null}
-      <div aria-describedby={describedBy} aria-invalid={error ? true : undefined}>
-        {children}
-      </div>
+      {children({ id, "aria-describedby": describedBy, "aria-invalid": error ? true : undefined })}
       {error ? (
         <p id={`${id}-error`} role="alert" className="text-xs font-medium text-danger">
           {error}
         </p>
       ) : null}
     </div>
+  );
+}
+
+export function FormFieldset({
+  id,
+  legend,
+  hint,
+  error,
+  children,
+}: {
+  id?: string;
+  legend: string;
+  hint?: string;
+  error?: string;
+  children: ReactNode;
+}) {
+  const base = id ?? "fieldset";
+  const describedBy =
+    [hint ? `${base}-hint` : null, error ? `${base}-error` : null].filter(Boolean).join(" ") || undefined;
+  return (
+    <fieldset className="grid gap-2" aria-describedby={describedBy} aria-invalid={error ? true : undefined}>
+      <legend className="text-sm font-semibold text-heading">{legend}</legend>
+      {hint ? (
+        <p id={`${base}-hint`} className="text-xs leading-relaxed text-body">
+          {hint}
+        </p>
+      ) : null}
+      {children}
+      {error ? (
+        <p id={`${base}-error`} role="alert" className="text-xs font-medium text-danger">
+          {error}
+        </p>
+      ) : null}
+    </fieldset>
   );
 }

@@ -5,6 +5,7 @@ export type BookingFormValues = z.input<typeof bookingSchema>;
 export type BookingInput = z.output<typeof bookingSchema>;
 export type BookingInitialValues = Partial<BookingFormValues>;
 export type SubmitStatus = "idle" | "submitting" | "success" | "error";
+export type BookingErrorKind = "network" | "rate_limit" | "server" | "validation";
 
 export type BookingResult = {
   referenceCode: string;

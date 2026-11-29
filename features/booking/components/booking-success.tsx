@@ -7,6 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getWhatsAppHref, siteConfig } from "@/config/site";
 import type { BookingResult } from "@/features/booking/types";
 
+const consultationLabels = { IN_PERSON: "In person", PHONE: "Phone call", VIDEO: "Video call" };
+
 export function BookingSuccess({ result, onReset }: { result: BookingResult; onReset: () => void }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
@@ -47,7 +49,7 @@ export function BookingSuccess({ result, onReset }: { result: BookingResult; onR
             <strong className="text-heading">Time:</strong> {result.appointment.timeSlot} PKT
           </p>
           <p>
-            <strong className="text-heading">Type:</strong> {result.appointment.consultationType}
+            <strong className="text-heading">Type:</strong> {consultationLabels[result.appointment.consultationType]}
           </p>
         </div>
         <div className="rounded-card bg-surface-soft p-4 text-sm leading-relaxed text-body">

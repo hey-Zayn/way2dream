@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/button";
 import { bookingSchema } from "@/features/booking/schemas/booking-schema";
 import { stepFields } from "@/features/booking/data/step-fields";
 import { useBookingSubmit } from "@/features/booking/hooks/use-booking-submit";
@@ -11,6 +10,8 @@ import { BookingWizardProvider, useBookingWizard } from "@/features/booking/hook
 import { BookingStepper } from "@/features/booking/components/booking-stepper";
 import { BookingSuccess } from "@/features/booking/components/booking-success";
 import { BookingStepContent } from "@/features/booking/components/booking-step-content";
+import { BookingWizardActions } from "@/features/booking/components/booking-wizard-actions";
+import { BookingFormAlert } from "@/features/booking/components/booking-form-alert";
 import type { BookingFormValues, BookingInitialValues, BookingInput } from "@/features/booking/types";
 
 export function BookingWizard({ initialValues }: { initialValues?: BookingInitialValues }) {
@@ -37,6 +38,7 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
   const { formState, trigger, reset, clearErrors } = methods;
   const values = useWatch({ control: methods.control });
   const submit = useBookingSubmit(methods, dispatch);
+  const cardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!formState.isDirty || state.status === "success") return;
     const warn = (event: BeforeUnloadEvent) => {
@@ -52,8 +54,20 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
       await submit();
       return;
     }
-    if (await trigger(stepFields[state.currentStep])) dispatch({ type: "next" });
+    const valid = await trigger(stepFields[state.currentStep], { shouldFocus: true });
+    if (valid) dispatch({ type: "next" });
+    else
+      dispatch({
+        type: "error",
+        message: `Please fix ${Object.keys(methods.formState.errors).length} fields to continue.`,
+        errorKind: "validation",
+      });
   }
+  useEffect(() => {
+    if (state.currentStep === 1) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cardRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }, [state.currentStep]);
   function resetWizard() {
     reset({
       ...initialValues,
@@ -67,53 +81,39 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
   if (state.status === "success" && state.result) return <BookingSuccess result={state.result} onReset={resetWizard} />;
   return (
     <FormProvider {...methods}>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          void next();
-        }}
-        className="grid gap-7"
-      >
-        <input
-          aria-hidden="true"
-          tabIndex={-1}
-          autoComplete="off"
-          className="absolute -left-[9999px] h-px w-px opacity-0"
-          {...methods.register("website")}
-        />
-        <BookingStepper current={state.currentStep} completed={state.completed} />
-        <div aria-live="polite" className="sr-only">
-          Step {state.currentStep} of 6
-        </div>
-        {state.status === "error" && state.message ? (
-          <div role="alert" className="rounded-card bg-danger/10 p-4 text-sm font-medium text-danger">
-            {state.message}
-            {state.message.includes("connect") ? (
-              <Button type="button" variant="link" className="ms-2 p-0" onClick={() => void submit()}>
-                Retry
-              </Button>
-            ) : null}
+      <div ref={cardRef} className="min-w-0 rounded-card border border-border bg-card shadow-card">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            void next();
+          }}
+          className="grid min-w-0"
+        >
+          <div aria-hidden="true" className="sr-only">
+            <input tabIndex={-1} autoComplete="off" {...methods.register("website")} />
           </div>
-        ) : null}
-        <BookingStepContent
-          step={state.currentStep}
-          values={values as BookingFormValues}
-          onEdit={(step) => dispatch({ type: "go", step })}
-        />
-        <div className="sticky bottom-0 z-10 -mx-6 flex items-center justify-between gap-3 border-t border-border bg-card/95 px-6 py-4 backdrop-blur sm:static sm:mx-0 sm:px-0 sm:pb-0">
-          <Button
-            type="button"
-            variant="ghost"
-            disabled={state.currentStep === 1 || state.status === "submitting"}
-            onClick={() => dispatch({ type: "back" })}
-          >
-            Back
-          </Button>
-          <Button type="submit" size="lg" disabled={state.status === "submitting"}>
-            {state.status === "submitting" ? "Sending…" : state.currentStep === 6 ? "Send request" : "Continue"}
-          </Button>
-        </div>
-      </form>
+          <div className="border-b border-border px-5 py-5 sm:px-8">
+            <BookingStepper current={state.currentStep} completed={state.completed} />
+          </div>
+          <BookingFormAlert
+            message={state.status === "error" ? state.message : undefined}
+            errorKind={state.errorKind}
+            onRetry={() => void submit()}
+          />
+          <div className="grid gap-y-6 px-5 py-6 sm:px-8 sm:py-8">
+            <BookingStepContent
+              step={state.currentStep}
+              values={values as BookingFormValues}
+              onEdit={(step) => dispatch({ type: "go", step })}
+            />
+          </div>
+          <BookingWizardActions
+            currentStep={state.currentStep}
+            status={state.status}
+            onBack={() => dispatch({ type: "back" })}
+          />
+        </form>
+      </div>
     </FormProvider>
   );
 }

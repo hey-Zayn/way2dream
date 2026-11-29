@@ -7,3 +7,6 @@
 - Compose contact pages from server sections and keep form state in `features/contact/hooks/use-contact-form.ts`; FAQ interaction belongs in the accordion client leaf.
 - Booking wizard UI uses a server page/sidebar plus a client FormProvider island, reducer/context step machine, per-step components, and an AbortController-backed availability hook; form data stays in memory only.
 - Reusable form fields expose label, hint, error, and aria wiring through `features/booking/components/form-field.tsx`; shared shadcn primitives remain wrapped at the feature boundary.
+- Booking pages that receive `searchParams` under `cacheComponents` keep the page shell static and await the promise only inside a Suspense-wrapped async child with a dimension-matched skeleton.
+- Booking choice groups use the shared radio-based `ChoiceCards`/`FormFieldset` pattern; form controls receive ARIA ids and descriptions through the FormField render-prop.
+- Booking UI dates use local `date-fns` formatting via `toDateKey` and `formatDateLong`; never derive displayed or submitted calendar keys with UTC `toISOString`.

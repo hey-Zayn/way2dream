@@ -7,11 +7,11 @@ export function StepHeading({ step, title, description }: { step: number; title:
   }, [step]);
   return (
     <div className="grid gap-2">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Step {step} of 6</p>
+      <p className="sr-only">Step {step} of 6</p>
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="font-heading text-h2 font-semibold tracking-tight text-heading focus:outline-none"
+        className="scroll-mt-28 font-heading text-h2 font-semibold tracking-tight text-heading focus:outline-none"
       >
         {title}
       </h2>

@@ -1,66 +1,83 @@
 "use client";
 
-import { Pencil } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Controller, useFormContext } from "react-hook-form";
 import { StepHeading } from "@/features/booking/components/step-heading";
+import { formatDateLong } from "@/features/booking/lib/dates";
 import { planNames } from "@/config/booking";
 import type { BookingFormValues, BookingStep } from "@/features/booking/types";
+import { ReviewSummary } from "@/features/booking/components/review-summary";
 
-function value(value: unknown) {
-  return value === undefined || value === "" ? "Not provided" : String(value);
+function value(input: unknown) {
+  return input === undefined || input === "" ? "Not provided" : String(input);
 }
-function mask(value?: string) {
-  return value ? `••••${value.slice(-4)}` : "Not provided";
+function mask(input?: string) {
+  return input ? `••••${input.slice(-4)}` : "Not provided";
 }
+const consultationLabels = { IN_PERSON: "In person", PHONE: "Phone call", VIDEO: "Video call" };
 
 export function ReviewStep({ data, onEdit }: { data: BookingFormValues; onEdit: (step: BookingStep) => void }) {
   const { control } = useFormContext<BookingFormValues>();
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-y-6">
       <StepHeading
         step={6}
         title="Review your request"
         description="Check your details, agree to the consent statement, and send your appointment request."
       />
       <div className="grid gap-3">
-        <Summary
+        <ReviewSummary
           title="Personal"
+          editLabel="Edit personal details"
           onEdit={() => onEdit(1)}
-          lines={[
-            value(data.fullName),
-            value(data.city),
-            `CNIC: ${mask(data.cnic)}`,
-            `Passport: ${mask(data.passportNumber)}`,
+          items={[
+            ["Name", value(data.fullName)],
+            ["City", value(data.city)],
+            ["CNIC", mask(data.cnic)],
+            ["Passport", mask(data.passportNumber)],
           ]}
         />
-        <Summary
+        <ReviewSummary
           title="Contact"
+          editLabel="Edit contact details"
           onEdit={() => onEdit(2)}
-          lines={[value(data.email), value(data.phone), `Preferred: ${value(data.preferredContact)}`]}
-        />
-        <Summary
-          title="Visa and travel"
-          onEdit={() => onEdit(3)}
-          lines={[value(data.destinationCountry), value(data.visaType), `${value(data.travelers)} traveler(s)`]}
-        />
-        <Summary
-          title="Profile"
-          onEdit={() => onEdit(4)}
-          lines={[
-            value(data.occupation),
-            `Income: ${value(data.incomeRange)}`,
-            data.hasRefusal ? "Previous refusal shared" : "No previous refusal",
+          items={[
+            ["Email", value(data.email)],
+            ["Phone", value(data.phone)],
+            ["Preferred", value(data.preferredContact)],
           ]}
         />
-        <Summary
+        <ReviewSummary
+          title="Visa and travel"
+          editLabel="Edit visa and travel details"
+          onEdit={() => onEdit(3)}
+          items={[
+            ["Destination", value(data.destinationCountry)],
+            ["Visa type", value(data.visaType)],
+            ["Travelers", `${value(data.travelers)} traveler(s)`],
+          ]}
+        />
+        <ReviewSummary
+          title="Profile"
+          editLabel="Edit profile details"
+          onEdit={() => onEdit(4)}
+          items={[
+            ["Occupation", value(data.occupation)],
+            ["Income", value(data.incomeRange)],
+            ["Refusal", data.hasRefusal ? "Previous refusal shared" : "No previous refusal"],
+          ]}
+        />
+        <ReviewSummary
           title="Schedule"
+          editLabel="Edit schedule details"
           onEdit={() => onEdit(5)}
-          lines={[
-            value(data.appointmentDate),
-            `${value(data.timeSlot)} PKT`,
-            `${value(data.consultationType)} · ${planNames[data.planId as keyof typeof planNames] ?? value(data.planId)}`,
+          items={[
+            ["Date", data.appointmentDate ? formatDateLong(data.appointmentDate) : "Not provided"],
+            ["Time", `${value(data.timeSlot)} PKT`],
+            [
+              "Meeting",
+              `${consultationLabels[data.consultationType as keyof typeof consultationLabels] ?? value(data.consultationType)} · ${planNames[data.planId as keyof typeof planNames] ?? value(data.planId)}`,
+            ],
           ]}
         />
       </div>
@@ -69,8 +86,12 @@ export function ReviewStep({ data, onEdit }: { data: BookingFormValues; onEdit: 
         control={control}
         render={({ field, fieldState }) => (
           <div>
-            <label className="flex items-start gap-3 rounded-card border border-border bg-surface-soft p-4 text-sm leading-relaxed text-heading">
-              <Checkbox checked={field.value} onCheckedChange={(checked) => field.onChange(checked === true)} />{" "}
+            <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-media border border-border bg-surface-soft p-4 text-sm leading-relaxed text-heading">
+              <Checkbox
+                checked={field.value}
+                onCheckedChange={(checked) => field.onChange(checked === true)}
+                aria-invalid={fieldState.error ? true : undefined}
+              />
               <span>I agree that Way2Dream may use these details to arrange my appointment and contact me.</span>
             </label>
             {fieldState.error?.message ? (
@@ -81,24 +102,6 @@ export function ReviewStep({ data, onEdit }: { data: BookingFormValues; onEdit: 
           </div>
         )}
       />
-    </div>
-  );
-}
-
-function Summary({ title, lines, onEdit }: { title: string; lines: string[]; onEdit: () => void }) {
-  return (
-    <div className="rounded-card border border-border bg-surface-soft p-4">
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="font-heading text-base font-semibold text-heading">{title}</h3>
-        <Button type="button" variant="ghost" size="sm" onClick={onEdit}>
-          <Pencil aria-hidden="true" /> Edit
-        </Button>
-      </div>
-      <div className="mt-2 grid gap-1 text-sm text-body">
-        {lines.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-      </div>
     </div>
   );
 }

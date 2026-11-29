@@ -21,7 +21,7 @@ export function useBookingSubmit(methods: SubmitMethods, dispatch: React.Dispatc
     dispatch({ type: "submit" });
     const parsed = bookingSchema.safeParse(values);
     if (!parsed.success) {
-      dispatch({ type: "error", message: "Please check the highlighted fields." });
+      dispatch({ type: "error", message: "Please check the highlighted fields.", errorKind: "validation" });
       return;
     }
     try {
@@ -43,25 +43,30 @@ export function useBookingSubmit(methods: SubmitMethods, dispatch: React.Dispatc
           .map((field) => fieldStep[field])
           .find(Boolean);
         dispatch({ type: "go", step: first ?? 1 });
-        dispatch({ type: "error", message: body.message ?? "Please check the highlighted fields." });
+        dispatch({
+          type: "error",
+          message: body.message ?? "Please check the highlighted fields.",
+          errorKind: "validation",
+        });
         return;
       }
       if (response.status === 409 && body.code === "SLOT_TAKEN") {
         methods.setValue("timeSlot", "");
         dispatch({ type: "refreshAvailability" });
         dispatch({ type: "go", step: 5 });
-        dispatch({ type: "error", message: "That time was just taken, please choose another." });
+        dispatch({ type: "error", message: "That time was just taken, please choose another.", errorKind: "server" });
         return;
       }
       dispatch({
         type: "error",
+        errorKind: response.status === 429 ? "rate_limit" : "server",
         message:
           response.status === 429
             ? "Too many attempts, try again later."
             : (body.message ?? "We could not send your request. Please try again."),
       });
     } catch {
-      dispatch({ type: "error", message: "We could not connect. Please try again." });
+      dispatch({ type: "error", message: "We could not connect. Please try again.", errorKind: "network" });
     }
   });
 }

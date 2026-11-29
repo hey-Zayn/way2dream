@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Section } from "@/components/ui/section";
 import { Highlight } from "@/components/ui/section-header";
 import { BookingSidebar } from "@/features/booking/components/booking-sidebar";
 import { BookingWizard } from "@/features/booking/components/booking-wizard";
-import { destinationCountries, planIds, visaTypes } from "@/config/booking";
-import type { BookingInitialValues } from "@/features/booking/types";
+import { BookingWizardSkeleton } from "@/features/booking/components/booking-wizard-skeleton";
+import { parseInitialValues } from "@/features/booking/lib/parse-initial-values";
 
 export const metadata: Metadata = {
   title: "Book an Appointment | Way2Dream",
@@ -24,39 +25,19 @@ export const metadata: Metadata = {
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-function first(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
+async function BookingWizardWithPrefill({ searchParams }: { searchParams: SearchParams }) {
+  return <BookingWizard initialValues={parseInitialValues(await searchParams)} />;
 }
 
-export default async function BookAppointmentPage({ searchParams }: { searchParams: SearchParams }) {
-  const query = await searchParams;
-  const country = first(query.country);
-  const visaType = first(query.visaType);
-  const plan = first(query.plan);
-  const planParam =
-    plan === "consultation"
-      ? "CONSULTATION"
-      : plan === "complete-file"
-        ? "COMPLETE_FILE"
-        : plan === "premium-recovery"
-          ? "PREMIUM"
-          : plan;
-  const initialValues: BookingInitialValues = {
-    destinationCountry: country && destinationCountries.includes(country) ? country : undefined,
-    visaType:
-      visaType && visaTypes.includes(visaType as (typeof visaTypes)[number])
-        ? (visaType as (typeof visaTypes)[number])
-        : undefined,
-    planId: planIds.includes(planParam as (typeof planIds)[number])
-      ? (planParam as (typeof planIds)[number])
-      : undefined,
-  };
+export default function BookAppointmentPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <main>
       <Section tone="soft" className="pb-12 sm:pb-16">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Book appointment</p>
-          <h1 className="mt-4 font-heading text-display font-semibold tracking-tight text-heading">
+          <p className="inline-flex rounded-pill bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            Book appointment
+          </p>
+          <h1 className="mt-4 font-heading text-h1 font-semibold tracking-tight text-heading">
             Book your <Highlight>profile assessment</Highlight>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
@@ -65,9 +46,11 @@ export default async function BookAppointmentPage({ searchParams }: { searchPara
         </div>
       </Section>
       <Section className="pt-8 sm:pt-12">
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.7fr)]">
+        <div className="grid min-w-0 items-start gap-8 lg:-mt-24 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
           <div className="min-w-0">
-            <BookingWizard initialValues={initialValues} />
+            <Suspense fallback={<BookingWizardSkeleton />}>
+              <BookingWizardWithPrefill searchParams={searchParams} />
+            </Suspense>
           </div>
           <BookingSidebar />
         </div>

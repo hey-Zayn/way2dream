@@ -1,5 +1,6 @@
 "use client";
 
+import { Lock } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { FormField } from "@/features/booking/components/form-field";
@@ -7,6 +8,7 @@ import { SelectField } from "@/features/booking/components/select-field";
 import { StepHeading } from "@/features/booking/components/step-heading";
 import { fieldError } from "@/features/booking/components/field-error";
 import { genders, maritalStatuses } from "@/config/booking";
+import { toDateKey } from "@/features/booking/lib/dates";
 import type { BookingFormValues } from "@/features/booking/types";
 
 export function PersonalStep() {
@@ -15,7 +17,7 @@ export function PersonalStep() {
     formState: { errors },
   } = useFormContext<BookingFormValues>();
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-y-6">
       <StepHeading
         step={1}
         title="Tell us about yourself"
@@ -23,51 +25,52 @@ export function PersonalStep() {
       />
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField id="fullName" label="Full name" error={fieldError(errors, "fullName")}>
-          <Input id="fullName" {...register("fullName")} />
+          {(props) => <Input autoComplete="name" {...props} {...register("fullName")} />}
         </FormField>
         <FormField id="fatherName" label="Father's name" error={fieldError(errors, "fatherName")}>
-          <Input id="fatherName" {...register("fatherName")} />
+          {(props) => <Input autoComplete="name" {...props} {...register("fatherName")} />}
         </FormField>
         <FormField id="dateOfBirth" label="Date of birth" error={fieldError(errors, "dateOfBirth")}>
-          <Input id="dateOfBirth" type="date" {...register("dateOfBirth")} />
+          {(props) => <Input type="date" max={toDateKey(new Date())} {...props} {...register("dateOfBirth")} />}
         </FormField>
         <FormField id="city" label="City" error={fieldError(errors, "city")}>
-          <Input id="city" {...register("city")} />
+          {(props) => <Input autoComplete="address-level2" {...props} {...register("city")} />}
         </FormField>
         <FormField id="gender" label="Gender" error={fieldError(errors, "gender")}>
-          <SelectField name="gender" placeholder="Select gender" options={genders} />
+          {(props) => <SelectField name="gender" placeholder="Select gender" options={genders} {...props} />}
         </FormField>
         <FormField id="maritalStatus" label="Marital status" error={fieldError(errors, "maritalStatus")}>
-          <SelectField name="maritalStatus" placeholder="Select status" options={maritalStatuses} />
+          {(props) => (
+            <SelectField name="maritalStatus" placeholder="Select status" options={maritalStatuses} {...props} />
+          )}
         </FormField>
-        <FormField
-          id="cnic"
-          label="CNIC"
-          hint="Optional now, you can share these later"
-          error={fieldError(errors, "cnic")}
-        >
-          <Input id="cnic" inputMode="numeric" placeholder="Optional" {...register("cnic")} />
+      </div>
+      <div className="grid gap-4 rounded-media bg-surface-soft p-4 sm:grid-cols-2 sm:p-5">
+        <div className="sm:col-span-2 flex items-start gap-3">
+          <Lock className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+          <div>
+            <h3 className="font-semibold text-heading">Optional now</h3>
+            <p className="text-sm text-body">Stored encrypted. You can share these later.</p>
+          </div>
+        </div>
+        <FormField id="cnic" label="CNIC (optional)" error={fieldError(errors, "cnic")}>
+          {(props) => (
+            <Input inputMode="numeric" autoComplete="off" placeholder="Optional" {...props} {...register("cnic")} />
+          )}
         </FormField>
-        <FormField
-          id="passportNumber"
-          label="Passport number"
-          hint="Optional now, you can share these later"
-          error={fieldError(errors, "passportNumber")}
-        >
-          <Input
-            id="passportNumber"
-            autoCapitalize="characters"
-            placeholder="Optional"
-            {...register("passportNumber")}
-          />
+        <FormField id="passportNumber" label="Passport number (optional)" error={fieldError(errors, "passportNumber")}>
+          {(props) => (
+            <Input
+              autoCapitalize="characters"
+              autoComplete="off"
+              placeholder="Optional"
+              {...props}
+              {...register("passportNumber")}
+            />
+          )}
         </FormField>
-        <FormField
-          id="passportExpiry"
-          label="Passport expiry"
-          hint="Optional now, you can share these later"
-          error={fieldError(errors, "passportExpiry")}
-        >
-          <Input id="passportExpiry" type="date" {...register("passportExpiry")} />
+        <FormField id="passportExpiry" label="Passport expiry (optional)" error={fieldError(errors, "passportExpiry")}>
+          {(props) => <Input type="date" min={toDateKey(new Date())} {...props} {...register("passportExpiry")} />}
         </FormField>
       </div>
     </div>

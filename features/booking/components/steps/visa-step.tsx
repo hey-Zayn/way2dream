@@ -8,6 +8,7 @@ import { SelectField } from "@/features/booking/components/select-field";
 import { StepHeading } from "@/features/booking/components/step-heading";
 import { fieldError } from "@/features/booking/components/field-error";
 import { destinationCountries, visaTypes } from "@/config/booking";
+import { toDateKey } from "@/features/booking/lib/dates";
 import type { BookingFormValues } from "@/features/booking/types";
 
 export function VisaStep() {
@@ -16,7 +17,7 @@ export function VisaStep() {
     formState: { errors },
   } = useFormContext<BookingFormValues>();
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-y-6">
       <StepHeading
         step={3}
         title="Tell us about your travel plans"
@@ -24,30 +25,45 @@ export function VisaStep() {
       />
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField id="destinationCountry" label="Destination country" error={fieldError(errors, "destinationCountry")}>
-          <SelectField name="destinationCountry" placeholder="Choose a country" options={destinationCountries} />
+          {(props) => (
+            <SelectField
+              name="destinationCountry"
+              placeholder="Choose a country"
+              options={destinationCountries}
+              {...props}
+            />
+          )}
         </FormField>
         <FormField id="visaType" label="Visa type" error={fieldError(errors, "visaType")}>
-          <SelectField name="visaType" placeholder="Choose a visa type" options={visaTypes} />
+          {(props) => <SelectField name="visaType" placeholder="Choose a visa type" options={visaTypes} {...props} />}
         </FormField>
         <FormField
           id="plannedTravelDate"
-          label="Planned travel date"
-          hint="Optional"
+          label="Planned travel date (optional)"
           error={fieldError(errors, "plannedTravelDate")}
         >
-          <Input id="plannedTravelDate" type="date" {...register("plannedTravelDate")} />
+          {(props) => <Input type="date" min={toDateKey(new Date())} {...props} {...register("plannedTravelDate")} />}
         </FormField>
         <FormField id="travelers" label="Number of travelers" error={fieldError(errors, "travelers")}>
-          <Input id="travelers" type="number" min={1} max={10} {...register("travelers", { valueAsNumber: true })} />
+          {(props) => (
+            <Input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={10}
+              {...props}
+              {...register("travelers", { valueAsNumber: true })}
+            />
+          )}
         </FormField>
         <div className="sm:col-span-2">
           <FormField
             id="travelPurpose"
-            label="Purpose of travel"
-            hint="Optional · 500 characters maximum"
+            label="Purpose of travel (optional)"
+            hint="Up to 500 characters"
             error={fieldError(errors, "travelPurpose")}
           >
-            <Textarea id="travelPurpose" rows={4} {...register("travelPurpose")} />
+            {(props) => <Textarea rows={4} {...props} {...register("travelPurpose")} />}
           </FormField>
         </div>
       </div>

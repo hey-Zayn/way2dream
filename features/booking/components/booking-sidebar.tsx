@@ -6,7 +6,7 @@ import { getWhatsAppHref, siteConfig } from "@/config/site";
 
 export function BookingSidebar() {
   return (
-    <aside className="grid content-start gap-5 lg:sticky lg:top-24">
+    <aside className="grid min-w-0 content-start gap-5 lg:sticky lg:top-24">
       <Card>
         <CardHeader>
           <CardTitle className="text-h3">What to expect</CardTitle>
