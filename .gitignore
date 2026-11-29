@@ -48,13 +48,13 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local tooling
+# local tooling and agent workspaces
+.agents/
 .eslintcache
 *.local
 
-
-
-*docs
+# local project specifications
+/docs/
 *.devin
 .devin
 *.cursor
