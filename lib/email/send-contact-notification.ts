@@ -1,13 +1,5 @@
-import nodemailer from "nodemailer";
 import { env } from "@/lib/env";
-
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: env.EMAIL_USER,
-    pass: env.EMAIL_PASS,
-  },
-});
+import { transporter } from "./transporter";
 
 export async function sendContactNotification(input: {
   name: string;
@@ -28,6 +20,8 @@ export async function sendContactNotification(input: {
       `Subject: ${input.subject}`,
       "",
       input.message,
-    ].filter(Boolean).join("\n"),
+    ]
+      .filter(Boolean)
+      .join("\n"),
   });
 }

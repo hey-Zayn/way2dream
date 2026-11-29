@@ -1,4 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a Next.js visa consultancy site.
+
+## Environment
+
+Copy `.env.example` to `.env` and provide the existing Gmail, database, Redis, and site values. Generate the appointment encryption key with:
+
+```bash
+openssl rand -base64 32
+```
+
+Set the output as `DATA_ENCRYPTION_KEY`. It is a base64-encoded 32-byte AES-256-GCM key. The appointment backend reuses the single Gmail Nodemailer transporter for contact and booking messages.
+
+To manually test email delivery, submit a valid booking request against the running app with a test email address, then verify the admin notification and applicant request email. Never use real identity numbers in development.
 
 ## Getting Started
 
