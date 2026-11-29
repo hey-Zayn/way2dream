@@ -24,3 +24,7 @@
 - 2026-11-29: Standardized local quality gates with Prettier, Husky/lint-staged, and Commitlint conventional commits; staged files are auto-fixed before commits and commit messages are validated without changing application runtime dependencies.
 - 2026-11-29: Design foundation uses Switzer, pill/card/media radius vocabulary, named elevation/type tokens, and library-first wrappers; CountriesSection keeps its existing behavior while moving interaction into a client island.
 - 2026-11-29: Contact redesign centralizes contact links in `config/site.ts`, uses subject chips for editable quick picks, and wraps the installed Radix Accordion through `components/ui/accordion.tsx`; this avoids a new runtime dependency while keeping page-level library imports out.
+- 2026-11-29: Booking slots use a PostgreSQL partial unique index on active `startsAt` values because Prisma cannot model partial indexes; cancelled appointments can reuse slots.
+- 2026-11-29: Booking identity fields use AES-256-GCM format `v1:<iv>:<tag>:<ciphertext>` with a per-call 12-byte IV and an environment-only 32-byte key.
+- 2026-11-29: Booking emails run after the response and update delivery timestamps independently; failed delivery is logged only by reference and error name, with retry via BullMQ later.
+- 2026-11-29: Booking income is stored as configured ranges, appointment times use Asia/Karachi fixed UTC+05:00, and pricing/destination option names are shared in booking config without changing landing visuals.
