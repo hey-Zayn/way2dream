@@ -9,6 +9,12 @@ jobs:
     env:
       DATABASE_URL: postgresql://user:pass@localhost:5432/test
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      # Build-time placeholders only; production credentials belong in Vercel.
+      EMAIL_USER: ci@example.com
+      EMAIL_PASS: ci-build-placeholder
+      ADMIN_EMAIL: ci@example.com
+      UPSTASH_REDIS_REST_URL: https://ci.invalid
+      UPSTASH_REDIS_REST_TOKEN: ci-build-placeholder
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
