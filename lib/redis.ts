@@ -13,3 +13,17 @@ export const contactRateLimiter = new Ratelimit({
   analytics: false,
   prefix: "way2dream:rate-limit",
 });
+
+export const appointmentRateLimiter = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(5, "1 h"),
+  analytics: false,
+  prefix: "way2dream:rate-limit",
+});
+
+export const availabilityRateLimiter = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(60, "1 m"),
+  analytics: false,
+  prefix: "way2dream:rate-limit",
+});
