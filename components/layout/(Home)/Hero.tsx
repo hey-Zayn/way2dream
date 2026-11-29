@@ -16,23 +16,7 @@ import {
   Star,
   Users,
 } from "lucide-react";
-
-const countries = [
-  "United Kingdom",
-  "United States",
-  "Canada",
-  "Australia",
-  "Schengen (Europe)",
-  "United Arab Emirates",
-] as const;
-
-const visaTypes = [
-  "Tourist / Visit Visa",
-  "Student Visa",
-  "Work Permit",
-  "Business Visa",
-  "Family Sponsorship",
-] as const;
+import { visaFinderCountries as countries, visaTypes } from "@/config/booking";
 
 const heroContainerVariants: Variants = {
   hidden: {},

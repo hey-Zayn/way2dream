@@ -10,14 +10,14 @@ export type PricingPlan = {
 export const pricingPlans: PricingPlan[] = [
   {
     id: "consultation",
-    name: "Consultation",
+    name: planNames.CONSULTATION,
     audience: "For people unsure where to start",
     description: "A focused conversation to understand your profile and next best step.",
     features: ["Profile assessment", "Written preparation priorities", "Clear next-step plan"],
   },
   {
     id: "complete-file",
-    name: "Complete File",
+    name: planNames.COMPLETE_FILE,
     audience: "For standard applicants",
     description: "End-to-end preparation support for a more organized application journey.",
     features: ["Everything in Consultation", "Document checklist and review", "Forms and submission preparation"],
@@ -25,7 +25,7 @@ export const pricingPlans: PricingPlan[] = [
   },
   {
     id: "premium-recovery",
-    name: "Premium / Refusal Recovery",
+    name: planNames.PREMIUM,
     audience: "For refused or complex cases",
     description: "Deeper review and strategy for applications that need a more considered approach.",
     features: ["Everything in Complete File", "Refusal analysis", "Reapplication strategy and priority support"],
@@ -162,3 +162,5 @@ export const faqItems = [
   { id: "appointment", question: "What happens in the first appointment?", answer: "We discuss your purpose and circumstances, review the main preparation priorities, and agree on a practical next step." },
   { id: "pricing", question: "Do you publish fixed prices?", answer: "We use quotation-first plans because the right level of support depends on the destination, visa type, and complexity of your case." },
 ];
+import { planNames } from "@/config/booking";
+
