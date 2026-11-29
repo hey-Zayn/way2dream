@@ -23,3 +23,4 @@
 - 2026-11-28: Contact implementation is now kept to one schema, one API client, one global Zustand store, one form, and one persistence service; redundant contact-specific rate-limit re-export code was removed.
 - 2026-11-29: Standardized local quality gates with Prettier, Husky/lint-staged, and Commitlint conventional commits; staged files are auto-fixed before commits and commit messages are validated without changing application runtime dependencies.
 - 2026-11-29: Design foundation uses Switzer, pill/card/media radius vocabulary, named elevation/type tokens, and library-first wrappers; CountriesSection keeps its existing behavior while moving interaction into a client island.
+- 2026-11-29: Contact redesign centralizes contact links in `config/site.ts`, uses subject chips for editable quick picks, and wraps the installed Radix Accordion through `components/ui/accordion.tsx`; this avoids a new runtime dependency while keeping page-level library imports out.
