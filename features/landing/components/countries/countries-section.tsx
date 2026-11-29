@@ -8,6 +8,7 @@ export function CountriesSection() {
   return (
     <Section id="countries" aria-labelledby="countries-heading" className="relative overflow-hidden">
       <SectionHeader
+        id="countries-heading"
         title={
           <>
             Wherever you&rsquo;re headed, <Highlight muted>we&rsquo;re here to help.</Highlight>
