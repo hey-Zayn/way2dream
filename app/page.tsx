@@ -9,37 +9,46 @@ import { StatsBar } from "@/components/layout/(Home)/StatsBar";
 import { VisaCategories } from "@/components/layout/(Home)/VisaCategories";
 import { PricingSection } from "@/components/layout/(Home)/PricingSection";
 import { TestimonialsSection } from "@/components/layout/(Home)/ProofSections";
-import { CountriesSection } from "@/components/layout/(Home)/CountriesSection";
-
-
+import { CountriesSection } from "@/features/landing";
 
 export const metadata: Metadata = {
   title: "Way2Dream | Clearer visa guidance",
-  description: "Profile-first visa guidance, application preparation, and refusal recovery support for your next journey.",
+  description:
+    "Profile-first visa guidance, application preparation, and refusal recovery support for your next journey.",
   alternates: { canonical: "/" },
-  openGraph: { title: "Way2Dream | Clearer visa guidance", description: "Understand your options, prepare your story, and move forward with practical visa guidance.", type: "website" },
-  twitter: { card: "summary_large_image", title: "Way2Dream | Clearer visa guidance", description: "Profile-first visa guidance for your next journey." },
+  openGraph: {
+    title: "Way2Dream | Clearer visa guidance",
+    description: "Understand your options, prepare your story, and move forward with practical visa guidance.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Way2Dream | Clearer visa guidance",
+    description: "Profile-first visa guidance for your next journey.",
+  },
 };
 
 export default function Home() {
-  return <main>
-    <Hero />
-    <TrustedBy />
-    <AboutSection />
-    <StatsBar />
-    <VisaCategories />
-    <ServicesSection />
-    <CountriesSection />
-    <WhyChooseUsSection />
-    <HowItWorksSection />
-    <PricingSection />
-    {/* <SuccessStoriesSection /> */}
-    <TestimonialsSection />
-    {/* <EligibilitySection />
+  return (
+    <main>
+      <Hero />
+      <TrustedBy />
+      <AboutSection />
+      <StatsBar />
+      <VisaCategories />
+      <ServicesSection />
+      <CountriesSection />
+      <WhyChooseUsSection />
+      <HowItWorksSection />
+      <PricingSection />
+      {/* <SuccessStoriesSection /> */}
+      <TestimonialsSection />
+      {/* <EligibilitySection />
     <RefusalRecoverySection /> */}
-    {/* <GuidesSection />
+      {/* <GuidesSection />
     <FaqSection />
     <TeamSection />
     <FinalCtaSection /> */}
-  </main>;
+    </main>
+  );
 }

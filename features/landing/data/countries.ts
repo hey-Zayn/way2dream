@@ -1,9 +1,4 @@
-export type CountryRegion =
-  | "North America"
-  | "Europe"
-  | "Asia"
-  | "Middle East"
-  | "Oceania";
+export type CountryRegion = "North America" | "Europe" | "Asia" | "Middle East" | "Oceania";
 
 export type CountryItem = {
   slug: string;
@@ -23,7 +18,15 @@ export type CountryItem = {
  */
 export const COUNTRIES: CountryItem[] = [
   // North America
-  { slug: "united-states", name: "United States", code: "US", region: "North America", lat: 39, lng: -98, featured: true },
+  {
+    slug: "united-states",
+    name: "United States",
+    code: "US",
+    region: "North America",
+    lat: 39,
+    lng: -98,
+    featured: true,
+  },
   { slug: "canada", name: "Canada", code: "CA", region: "North America", lat: 57, lng: -101, featured: true },
 
   // Europe
@@ -58,7 +61,15 @@ export const COUNTRIES: CountryItem[] = [
   { slug: "qatar", name: "Qatar", code: "QA", region: "Middle East", lat: 25.3, lng: 51.2 },
   { slug: "saudi-arabia", name: "Saudi Arabia", code: "SA", region: "Middle East", lat: 24, lng: 45 },
   { slug: "turkey", name: "Turkey", code: "TR", region: "Middle East", lat: 39, lng: 35 },
-  { slug: "united-arab-emirates", name: "United Arab Emirates", code: "AE", region: "Middle East", lat: 24, lng: 54.4, featured: true },
+  {
+    slug: "united-arab-emirates",
+    name: "United Arab Emirates",
+    code: "AE",
+    region: "Middle East",
+    lat: 24,
+    lng: 54.4,
+    featured: true,
+  },
 
   // Oceania
   { slug: "australia", name: "Australia", code: "AU", region: "Oceania", lat: -25, lng: 134, featured: true },
