@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const links = [
   ["Services", "#services"],
@@ -62,13 +63,13 @@ export function Navbar() {
           >
             +92 300 1234567
           </a>
-          <a
-            href="#appointment"
+          <Link
+            href="/book-appointment"
             className="inline-flex min-h-11 items-center rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-hover active:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-4 sm:text-sm"
           >
             <span className="sm:hidden">Book</span>
             <span className="hidden sm:inline">Book Appointment</span>
-          </a>
+          </Link>
           <button
             ref={menuButtonRef}
             type="button"

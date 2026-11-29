@@ -7,3 +7,4 @@
 
 - `.gitignore` does not remove files already tracked by Git -> audit tracked files separately and remove only demonstrably unused starter assets/components.
 - 2026-11-29: A design-system refactor can preserve behavior by moving stateful map/list rendering behind one client island while keeping the section shell server-rendered.
+- 2026-11-29: Next 16 local Windows builds can fail before application validation when checkout path casing differs and a parent package-lock is discovered; verify the same build in Linux CI before changing application code.

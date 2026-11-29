@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type MouseEvent,
-  type PointerEvent,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -21,6 +13,7 @@ import {
   User,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
 import type { ServiceIconName, VisaService } from "./services-data";
@@ -43,8 +36,7 @@ type Theme = {
 
 const lightPill =
   "bg-background text-heading ring-1 ring-border/70 group-hover:bg-primary group-hover:text-primary-foreground group-hover:ring-primary";
-const lightCircle =
-  "bg-primary text-primary-foreground group-hover:bg-background group-hover:text-primary";
+const lightCircle = "bg-primary text-primary-foreground group-hover:bg-background group-hover:text-primary";
 
 const themes: Record<ServiceIconName, Theme> = {
   // Soft blue gradient
@@ -188,9 +180,7 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
     const first = el.children[0] as HTMLElement | undefined;
     const second = el.children[1] as HTMLElement | undefined;
     if (!first) return;
-    const step = second
-      ? Math.abs(second.offsetLeft - first.offsetLeft)
-      : first.offsetWidth;
+    const step = second ? Math.abs(second.offsetLeft - first.offsetLeft) : first.offsetWidth;
     const rtl = getComputedStyle(el).direction === "rtl";
     el.scrollBy({
       left: direction * step * (rtl ? -1 : 1),
@@ -284,10 +274,9 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
-        className={`mt-8 flex gap-4 overflow-x-auto overscroll-x-contain px-[var(--gutter)] py-6 [scrollbar-width:none] scroll-px-[var(--gutter)] sm:mt-10 sm:gap-5 [&::-webkit-scrollbar]:hidden ${dragging
-            ? "cursor-grabbing select-none snap-none"
-            : "cursor-grab snap-x snap-mandatory"
-          }`}
+        className={`mt-8 flex gap-4 overflow-x-auto overscroll-x-contain px-[var(--gutter)] py-6 [scrollbar-width:none] scroll-px-[var(--gutter)] sm:mt-10 sm:gap-5 [&::-webkit-scrollbar]:hidden ${
+          dragging ? "cursor-grabbing select-none snap-none" : "cursor-grab snap-x snap-mandatory"
+        }`}
       >
         {services.map((service, index) => {
           const theme = themes[service.icon];
@@ -311,9 +300,7 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
                   >
                     {service.title}
                   </h3>
-                  <p className={`mt-3 text-sm leading-7 sm:text-[0.95rem] ${theme.body}`}>
-                    {service.description}
-                  </p>
+                  <p className={`mt-3 text-sm leading-7 sm:text-[0.95rem] ${theme.body}`}>{service.description}</p>
                 </div>
 
                 {/* Photo (when provided) — otherwise the illustration */}
@@ -325,9 +312,7 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
                       fill
                       sizes="(min-width: 1024px) 384px, (min-width: 640px) 352px, 86vw"
                       draggable={false}
-                      onError={() =>
-                        setFailedImages((prev) => new Set(prev).add(service.id))
-                      }
+                      onError={() => setFailedImages((prev) => new Set(prev).add(service.id))}
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
                     />
                     <span
@@ -341,18 +326,15 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
                     </span>
                   </div>
                 ) : (
-                  <div
-                    aria-hidden="true"
-                    className="relative -mx-6 mt-6 h-56 overflow-hidden sm:-mx-7"
-                  >
+                  <div aria-hidden="true" className="relative -mx-6 mt-6 h-56 overflow-hidden sm:-mx-7">
                     {theme.art()}
                   </div>
                 )}
 
                 {/* Footer — same pill + circle arrow as the destination cards.
                     The stretched link makes the whole card clickable. */}
-                <a
-                  href="#appointment"
+                <Link
+                  href="/book-appointment"
                   draggable={false}
                   className={`mt-5 flex min-h-12 items-center justify-between rounded-full ps-5 pe-1.5 text-sm font-semibold transition-colors duration-300 after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus-visible:outline-none ${theme.pill}`}
                 >
@@ -366,7 +348,7 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
                   >
                     <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                   </span>
-                </a>
+                </Link>
               </article>
             </li>
           );
@@ -374,9 +356,7 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
       </ul>
 
       {/* Controls on small screens sit under the track */}
-      <div className="mx-auto flex max-w-7xl justify-end px-4 sm:px-6 md:hidden">
-        {controls}
-      </div>
+      <div className="mx-auto flex max-w-7xl justify-end px-4 sm:px-6 md:hidden">{controls}</div>
     </motion.div>
   );
 }
@@ -388,8 +368,7 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
 const sheet =
   "absolute inset-x-6 top-2 rounded-t-2xl bg-background p-5 shadow-[0_-10px_30px_-14px_rgb(0_0_0/0.2)] ring-1 ring-border/60 transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0";
 
-const tick =
-  "flex items-center justify-center rounded-full bg-primary text-primary-foreground";
+const tick = "flex items-center justify-center rounded-full bg-primary text-primary-foreground";
 
 /** 1 · Profile assessment — strength score + checklist */
 function ProfileArt() {
@@ -417,9 +396,7 @@ function ProfileArt() {
               className="stroke-primary"
             />
           </svg>
-          <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-heading">
-            82
-          </span>
+          <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-heading">82</span>
         </div>
         <div>
           <p className="text-sm font-semibold text-heading">Profile strength</p>
@@ -445,8 +422,7 @@ function ProfileArt() {
 function DocumentsArt() {
   const pill =
     "absolute flex items-center gap-2.5 rounded-full bg-background py-2 pe-4 ps-2 text-sm font-medium text-heading shadow-md ring-1 ring-border/70 transition-transform duration-500 ease-out motion-reduce:transition-none";
-  const icon =
-    "flex size-7 items-center justify-center rounded-full bg-primary/10 text-primary";
+  const icon = "flex size-7 items-center justify-center rounded-full bg-primary/10 text-primary";
 
   return (
     <>
@@ -456,19 +432,31 @@ function DocumentsArt() {
         className="absolute inset-0 bg-[radial-gradient(circle,rgb(0_0_0/0.07)_1px,transparent_1px)] [background-size:16px_16px]"
       />
       <div className={`${pill} start-7 top-3 group-hover:translate-x-2`}>
-        <span className={icon}><FileText className="size-3.5" /></span>
+        <span className={icon}>
+          <FileText className="size-3.5" />
+        </span>
         Passport
-        <span className={`${tick} size-4`}><Check className="size-2.5" strokeWidth={3.5} /></span>
+        <span className={`${tick} size-4`}>
+          <Check className="size-2.5" strokeWidth={3.5} />
+        </span>
       </div>
       <div className={`${pill} end-7 top-[4.75rem] group-hover:-translate-x-2`}>
-        <span className={icon}><FileText className="size-3.5" /></span>
+        <span className={icon}>
+          <FileText className="size-3.5" />
+        </span>
         Bank statement
-        <span className={`${tick} size-4`}><Check className="size-2.5" strokeWidth={3.5} /></span>
+        <span className={`${tick} size-4`}>
+          <Check className="size-2.5" strokeWidth={3.5} />
+        </span>
       </div>
       <div className={`${pill} start-14 top-[9rem] group-hover:translate-x-2`}>
-        <span className={icon}><FileText className="size-3.5" /></span>
+        <span className={icon}>
+          <FileText className="size-3.5" />
+        </span>
         Cover letter
-        <span className={`${tick} size-4`}><Check className="size-2.5" strokeWidth={3.5} /></span>
+        <span className={`${tick} size-4`}>
+          <Check className="size-2.5" strokeWidth={3.5} />
+        </span>
       </div>
     </>
   );
@@ -494,24 +482,25 @@ function ApplicationArt() {
           {steps.map((step, index) => (
             <li
               key={step.label}
-              className={`relative flex items-center gap-3 py-1.5 text-xs font-medium ${step.state === "todo" ? "text-body/60" : "text-heading"
-                } ${index < steps.length - 1
+              className={`relative flex items-center gap-3 py-1.5 text-xs font-medium ${
+                step.state === "todo" ? "text-body/60" : "text-heading"
+              } ${
+                index < steps.length - 1
                   ? "after:absolute after:start-[0.7rem] after:top-[1.9rem] after:h-3 after:w-px after:bg-primary/25"
                   : ""
-                }`}
+              }`}
             >
               <span
-                className={`flex size-6 shrink-0 items-center justify-center rounded-full ${step.state === "done"
+                className={`flex size-6 shrink-0 items-center justify-center rounded-full ${
+                  step.state === "done"
                     ? "bg-primary text-primary-foreground"
                     : step.state === "active"
                       ? "bg-primary ring-4 ring-primary/20"
                       : "border border-border"
-                  }`}
+                }`}
               >
                 {step.state === "done" && <Check className="size-3.5" strokeWidth={3} />}
-                {step.state === "active" && (
-                  <span className="size-2 rounded-full bg-primary-foreground" />
-                )}
+                {step.state === "active" && <span className="size-2 rounded-full bg-primary-foreground" />}
               </span>
               {step.label}
             </li>
@@ -533,9 +522,7 @@ function RefusalArt() {
       <div className="absolute inset-x-6 top-2 rounded-t-2xl bg-white/[0.07] p-5 ring-1 ring-white/10 transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
         <div className="flex items-center justify-between text-xs">
           <span className="font-medium text-white/60">Previous application</span>
-          <span className="rounded-full bg-red-500/20 px-2.5 py-1 font-semibold text-red-300">
-            Refused
-          </span>
+          <span className="rounded-full bg-red-500/20 px-2.5 py-1 font-semibold text-red-300">Refused</span>
         </div>
 
         <div className="my-4 h-px bg-white/10" />
@@ -552,9 +539,7 @@ function RefusalArt() {
 
         <div className="flex items-center justify-between text-xs">
           <span className="font-medium text-white/60">Next application</span>
-          <span className="rounded-full bg-primary px-2.5 py-1 font-semibold text-primary-foreground">
-            Planning
-          </span>
+          <span className="rounded-full bg-primary px-2.5 py-1 font-semibold text-primary-foreground">Planning</span>
         </div>
       </div>
     </>
@@ -572,11 +557,15 @@ function StudentArt() {
         <GraduationCap className="size-11" strokeWidth={1.5} />
       </div>
       <div className={`${chip} end-6 top-8 group-hover:-translate-x-1.5`}>
-        <span className={`${tick} size-5`}><Check className="size-3" strokeWidth={3} /></span>
+        <span className={`${tick} size-5`}>
+          <Check className="size-3" strokeWidth={3} />
+        </span>
         Offer letter
       </div>
       <div className={`${chip} start-6 top-[8.5rem] group-hover:translate-x-1.5`}>
-        <span className={`${tick} size-5`}><Check className="size-3" strokeWidth={3} /></span>
+        <span className={`${tick} size-5`}>
+          <Check className="size-3" strokeWidth={3} />
+        </span>
         Proof of funds
       </div>
       <div className={`${chip} end-10 top-[10.5rem] group-hover:-translate-x-1.5`}>
@@ -660,13 +649,7 @@ function Controls({
         >
           <ChevronLeft aria-hidden="true" className="size-5 rtl:-scale-x-100" />
         </button>
-        <button
-          type="button"
-          onClick={onNext}
-          disabled={!canNext}
-          aria-label="Next services"
-          className={buttonClass}
-        >
+        <button type="button" onClick={onNext} disabled={!canNext} aria-label="Next services" className={buttonClass}>
           <ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100" />
         </button>
       </div>

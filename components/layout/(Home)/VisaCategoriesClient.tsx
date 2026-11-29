@@ -3,12 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { VisaDestinationCard } from "./VisaDestinationCard";
@@ -35,18 +30,15 @@ export function VisaCategoriesClient() {
       VISA_DESTINATIONS.filter(
         (destination) =>
           !normalizedQuery ||
-          [destination.country, destination.region, destination.description].some(
-            (value) => value.toLowerCase().includes(normalizedQuery),
+          [destination.country, destination.region, destination.description].some((value) =>
+            value.toLowerCase().includes(normalizedQuery),
           ),
       ),
     [normalizedQuery],
   );
 
   const filteredDestinations = useMemo(
-    () =>
-      region === "All"
-        ? queryMatches
-        : queryMatches.filter((destination) => destination.region === region),
+    () => (region === "All" ? queryMatches : queryMatches.filter((destination) => destination.region === region)),
     [queryMatches, region],
   );
 
@@ -72,10 +64,7 @@ export function VisaCategoriesClient() {
       className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-28"
     >
       {/* Soft decorative glows (purely visual) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none"
-      />
+      <div aria-hidden="true" className="pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* ───────── Header ───────── */}
@@ -95,12 +84,10 @@ export function VisaCategoriesClient() {
             id="visa-categories-heading"
             className="mt-5 font-heading text-[2rem] font-semibold leading-[1.15] tracking-tight text-heading min-[400px]:text-4xl sm:text-5xl"
           >
-            Popular visa{" "}
-            <span className="text-primary">destinations</span>
+            Popular visa <span className="text-primary">destinations</span>
           </h2>
           <p className="mt-4 text-base leading-7 text-body sm:text-lg sm:leading-8">
-            Browse popular destinations and start with guidance shaped around
-            your purpose, profile, and next step.
+            Browse popular destinations and start with guidance shaped around your purpose, profile, and next step.
           </p>
         </motion.div>
 
@@ -122,10 +109,9 @@ export function VisaCategoriesClient() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setRegion(item)}
-                  className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${isActive
-                    ? "text-primary-foreground"
-                    : "bg-surface-soft text-body hover:text-primary"
-                    }`}
+                  className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                    isActive ? "text-primary-foreground" : "bg-surface-soft text-body hover:text-primary"
+                  }`}
                 >
                   {isActive && (
                     <motion.span
@@ -136,10 +122,9 @@ export function VisaCategoriesClient() {
                   )}
                   <span className="relative z-10">{item}</span>
                   <span
-                    className={`relative z-10 rounded-full px-2 py-0.5 text-[0.7rem] font-bold tabular-nums leading-none ${isActive
-                      ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "bg-background text-body"
-                      }`}
+                    className={`relative z-10 rounded-full px-2 py-0.5 text-[0.7rem] font-bold tabular-nums leading-none ${
+                      isActive ? "bg-primary-foreground/20 text-primary-foreground" : "bg-background text-body"
+                    }`}
                   >
                     {count}
                   </span>
@@ -181,10 +166,7 @@ export function VisaCategoriesClient() {
         {/* Result count + reset */}
         <div className="mt-5 flex items-center justify-between gap-3 px-1 text-sm text-body">
           <p role="status" aria-live="polite">
-            Showing{" "}
-            <span className="font-semibold text-heading">
-              {filteredDestinations.length}
-            </span>{" "}
+            Showing <span className="font-semibold text-heading">{filteredDestinations.length}</span>{" "}
             {filteredDestinations.length === 1 ? "destination" : "destinations"}
           </p>
           {hasFilters && (
@@ -228,12 +210,9 @@ export function VisaCategoriesClient() {
             <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Search aria-hidden="true" className="size-6" />
             </div>
-            <h3 className="mt-5 font-heading text-2xl font-semibold text-heading">
-              No destinations found
-            </h3>
+            <h3 className="mt-5 font-heading text-2xl font-semibold text-heading">No destinations found</h3>
             <p className="mt-2 max-w-sm text-sm leading-6 text-body">
-              Try another search or reset the filters to browse every
-              destination.
+              Try another search or reset the filters to browse every destination.
             </p>
             <button
               type="button"
@@ -271,21 +250,18 @@ export function VisaCategoriesClient() {
             className="pointer-events-none absolute -end-16 -top-16 size-56 rounded-full bg-primary-foreground/10 blur-2xl"
           />
           <div className="relative max-w-xl">
-            <h3 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-              Not sure where to start?
-            </h3>
+            <h3 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Not sure where to start?</h3>
             <p className="mt-2 text-sm leading-6 text-primary-foreground/80 sm:text-base">
-              Share your profile and we will point you to the destinations and
-              visa types that fit best.
+              Share your profile and we will point you to the destinations and visa types that fit best.
             </p>
           </div>
           <div className="relative mt-6 flex flex-col gap-3 min-[480px]:flex-row lg:mt-0 lg:shrink-0">
-            <a
-              href="#appointment"
+            <Link
+              href="/book-appointment"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-semibold text-primary shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
             >
               Book a free assessment
-            </a>
+            </Link>
             <Link
               href="/visas"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/40 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"

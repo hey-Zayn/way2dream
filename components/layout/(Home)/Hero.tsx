@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import {
   ArrowRight,
@@ -50,6 +52,7 @@ export function Hero() {
   const [country, setCountry] = useState("");
   const [visaType, setVisaType] = useState("");
   const shouldReduceMotion = useReducedMotion();
+  const router = useRouter();
 
   function handleVisaSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,18 +62,11 @@ export function Hero() {
     if (country) params.set("country", country);
     if (visaType) params.set("visaType", visaType);
     const query = params.toString();
-    window.history.replaceState(null, "", `${query ? `?${query}` : ""}#appointment`);
-
-    document
-      .getElementById("appointment")
-      ?.scrollIntoView({ behavior: "smooth" });
+    router.push(query ? `/book-appointment?${query}` : "/book-appointment");
   }
 
   return (
-    <section
-      id="top"
-      className="relative flex items-center overflow-hidden bg-surface-soft lg:min-h-[100svh]"
-    >
+    <section id="top" className="relative flex items-center overflow-hidden bg-surface-soft lg:min-h-[100svh]">
       {/*
         NOTE: the container is intentionally NOT `relative`, so the image wrapper
         below (absolute on lg+) is positioned against the full-width <section>
@@ -90,18 +86,18 @@ export function Hero() {
             variants={heroItemVariants}
             className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/20 bg-background px-3.5 py-1.5 text-xs font-semibold text-heading shadow-xs sm:px-4 sm:text-sm"
           >
-            <CheckCircle2
-              className="h-4 w-4 shrink-0 fill-primary text-primary-foreground"
-              aria-hidden="true"
-            />
+            <CheckCircle2 className="h-4 w-4 shrink-0 fill-primary text-primary-foreground" aria-hidden="true" />
             <span className="truncate">Trusted visa guidance in Pakistan</span>
           </motion.div>
 
           {/* Display Heading with Curved Accent Underline */}
-          <motion.h1 variants={heroItemVariants} className="mt-5 font-heading text-[2rem] font-semibold leading-[1.15] tracking-tight text-heading min-[400px]:text-4xl sm:mt-6 sm:text-5xl lg:text-[2.75rem] xl:text-[3.4rem] 2xl:text-[3.65rem]">
+          <motion.h1
+            variants={heroItemVariants}
+            className="mt-5 font-heading text-[2rem] font-semibold leading-[1.15] tracking-tight text-heading min-[400px]:text-4xl sm:mt-6 sm:text-5xl lg:text-[2.75rem] xl:text-[3.4rem] 2xl:text-[3.65rem]"
+          >
             Your dream to travel, our expert{" "}
             <span className="relative inline-block text-primary">
-               guidance.
+              guidance.
               <svg
                 aria-hidden="true"
                 viewBox="0 0 280 14"
@@ -117,28 +113,29 @@ export function Hero() {
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
-            </span>
-            {" "}
+            </span>{" "}
           </motion.h1>
 
           {/* Subtitle */}
-          <motion.p variants={heroItemVariants} className="mt-4 max-w-lg text-base leading-relaxed text-body sm:mt-5 sm:text-lg">
-            Get professional visa assistance for your desired country with
-            profile-first guidance and clear next steps.
+          <motion.p
+            variants={heroItemVariants}
+            className="mt-4 max-w-lg text-base leading-relaxed text-body sm:mt-5 sm:text-lg"
+          >
+            Get professional visa assistance for your desired country with profile-first guidance and clear next steps.
           </motion.p>
 
           {/* Primary & Secondary CTAs */}
-          <motion.div variants={heroItemVariants} className="mt-7 flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:mt-8 sm:gap-4">
-            <a
-              href="#appointment"
+          <motion.div
+            variants={heroItemVariants}
+            className="mt-7 flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:mt-8 sm:gap-4"
+          >
+            <Link
+              href="/book-appointment"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-7 sm:text-base"
             >
               <span>Check visa requirements</span>
-              <ArrowRight
-                className="h-4 w-4 rtl:rotate-180"
-                aria-hidden="true"
-              />
-            </a>
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
 
             <a
               href="https://wa.me/923001234567"
@@ -150,7 +147,6 @@ export function Hero() {
                 <MessageCircleMore
                   className="ms-0.5 h-8 w-8 fill-green-600 text-white border-none outline-none "
                   aria-hidden="true"
-                
                 />
               </span>
               <span>Chat on WhatsApp</span>
@@ -158,38 +154,24 @@ export function Hero() {
           </motion.div>
 
           {/* Trust Metrics Strip with Dividers */}
-          <motion.div variants={heroItemVariants} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-10 sm:gap-x-7">
+          <motion.div
+            variants={heroItemVariants}
+            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-10 sm:gap-x-7"
+          >
+            <Metric icon={<Users className="h-5 w-5" aria-hidden="true" />} value="7,500+" label="Happy clients" />
+            <div className="hidden h-9 w-px bg-border sm:block" aria-hidden="true" />
             <Metric
-              icon={<Users className="h-5 w-5" aria-hidden="true" />}
-              value="7,500+"
-              label="Happy clients"
-            />
-            <div
-              className="hidden h-9 w-px bg-border sm:block"
-              aria-hidden="true"
-            />
-            <Metric
-              icon={
-                <Star className="h-5 w-5 fill-current" aria-hidden="true" />
-              }
+              icon={<Star className="h-5 w-5 fill-current" aria-hidden="true" />}
               value="4.9/5"
               label="Google rating"
               accent
             />
-            <div
-              className="hidden h-9 w-px bg-border sm:block"
-              aria-hidden="true"
-            />
-            <Metric
-              icon={<Globe className="h-5 w-5" aria-hidden="true" />}
-              value="50+"
-              label="Countries"
-            />
+            <div className="hidden h-9 w-px bg-border sm:block" aria-hidden="true" />
+            <Metric icon={<Globe className="h-5 w-5" aria-hidden="true" />} value="50+" label="Countries" />
           </motion.div>
         </motion.div>
 
-       
-          <div className="relative max-sm:hidden mt-8 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-surface-soft shadow-md sm:mt-10 sm:aspect-[16/9] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:w-full lg:rounded-none lg:border-0 lg:shadow-none">
+        <div className="relative max-sm:hidden mt-8 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-surface-soft shadow-md sm:mt-10 sm:aspect-[16/9] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:w-full lg:rounded-none lg:border-0 lg:shadow-none">
           <Image
             src="/images/hero.webp"
             alt="Airplane flying over an illustrated world of travel destinations"
@@ -221,9 +203,7 @@ export function Hero() {
               </div>
               <div className="min-w-0">
                 <p className="text-base font-bold text-heading">Visa finder</p>
-                <p className="text-xs text-body">
-                  Find requirements for your destination
-                </p>
+                <p className="text-xs text-body">Find requirements for your destination</p>
               </div>
             </div>
 
@@ -248,10 +228,7 @@ export function Hero() {
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20 transition-all hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:col-span-2 lg:col-span-1 lg:w-auto"
             >
               <span>Check requirements</span>
-              <ArrowRight
-                className="h-4 w-4 rtl:rotate-180"
-                aria-hidden="true"
-              />
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </button>
           </div>
         </motion.form>
@@ -303,9 +280,7 @@ function FinderSelect({
 }) {
   return (
     <div className="relative min-w-0">
-      <span className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-body">
-        {icon}
-      </span>
+      <span className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-body">{icon}</span>
       <select
         aria-label={label}
         required

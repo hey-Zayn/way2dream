@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 import { HowItWorksMotion } from "./HowItWorksMotion";
 import { howItWorksSteps } from "./how-it-works-data";
@@ -27,12 +28,10 @@ export function HowItWorksSection() {
             id="how-it-works-heading"
             className="mt-5 font-heading text-[2rem] font-semibold leading-[1.12] tracking-tight text-heading min-[400px]:text-4xl sm:text-5xl lg:text-[3.25rem]"
           >
-            From first questions,{" "}
-            <span className="text-body/55">to clear next steps.</span>
+            From first questions, <span className="text-body/55">to clear next steps.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-body sm:text-lg sm:leading-8">
-            Every application is different. Our process keeps the work focused,
-            transparent, and easy to follow.
+            Every application is different. Our process keeps the work focused, transparent, and easy to follow.
           </p>
         </div>
 
@@ -43,8 +42,8 @@ export function HowItWorksSection() {
 
         {/* CTA */}
         <div className="mt-12 flex justify-center sm:mt-14 lg:mt-10">
-          <a
-            href="#appointment"
+          <Link
+            href="/book-appointment"
             className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:text-base"
           >
             Start with a profile assessment
@@ -52,7 +51,7 @@ export function HowItWorksSection() {
               aria-hidden="true"
               className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
             />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
