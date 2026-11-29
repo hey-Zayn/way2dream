@@ -122,10 +122,7 @@ function AnimatedNumber({ value }: { value: number }) {
 
   useEffect(() => {
     if (!isInView) return;
-    if (reduceMotion) {
-      setDisplayValue(value);
-      return;
-    }
+    if (reduceMotion) return;
 
     const controls = animate(0, value, {
       duration: 1.5,
@@ -136,5 +133,6 @@ function AnimatedNumber({ value }: { value: number }) {
     return () => controls.stop();
   }, [isInView, reduceMotion, value]);
 
-  return <span ref={ref}>{displayValue.toLocaleString("en-US")}</span>;
+  const renderedValue = reduceMotion ? value : displayValue;
+  return <span ref={ref}>{renderedValue.toLocaleString("en-US")}</span>;
 }

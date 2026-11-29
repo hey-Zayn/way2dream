@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/layout/(Home)/Hero";
 import { TrustedBy } from "@/components/layout/(Home)/TrustedBy";
 import { AboutSection } from "@/components/layout/(Home)/AboutSection";
+import { ServicesSection } from "@/components/layout/(Home)/ServicesSection";
+import { WhyChooseUsSection } from "@/components/layout/(Home)/WhyChooseUsSection";
+import { HowItWorksSection } from "@/components/layout/(Home)/HowItWorksSection";
 import { StatsBar } from "@/components/layout/(Home)/StatsBar";
 import { VisaCategories } from "@/components/layout/(Home)/VisaCategories";
+import { PricingSection } from "@/components/layout/(Home)/PricingSection";
+import { TestimonialsSection } from "@/components/layout/(Home)/ProofSections";
+import { CountriesSection } from "@/components/layout/(Home)/CountriesSection";
 
 
 
@@ -22,5 +28,18 @@ export default function Home() {
     <AboutSection />
     <StatsBar />
     <VisaCategories />
+    <ServicesSection />
+    <CountriesSection />
+    <WhyChooseUsSection />
+    <HowItWorksSection />
+    <PricingSection />
+    {/* <SuccessStoriesSection /> */}
+    <TestimonialsSection />
+    {/* <EligibilitySection />
+    <RefusalRecoverySection /> */}
+    {/* <GuidesSection />
+    <FaqSection />
+    <TeamSection />
+    <FinalCtaSection /> */}
   </main>;
 }

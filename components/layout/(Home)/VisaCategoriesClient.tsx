@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import {
@@ -94,8 +95,8 @@ export function VisaCategoriesClient() {
             id="visa-categories-heading"
             className="mt-5 font-heading text-[2rem] font-semibold leading-[1.15] tracking-tight text-heading min-[400px]:text-4xl sm:text-5xl"
           >
-            Find the right{" "}
-            <span className="text-primary">visa direction</span>
+            Popular visa{" "}
+            <span className="text-primary">destinations</span>
           </h2>
           <p className="mt-4 text-base leading-7 text-body sm:text-lg sm:leading-8">
             Browse popular destinations and start with guidance shaped around
@@ -121,11 +122,10 @@ export function VisaCategoriesClient() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setRegion(item)}
-                  className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                    isActive
-                      ? "text-primary-foreground"
-                      : "bg-surface-soft text-body hover:text-primary"
-                  }`}
+                  className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${isActive
+                    ? "text-primary-foreground"
+                    : "bg-surface-soft text-body hover:text-primary"
+                    }`}
                 >
                   {isActive && (
                     <motion.span
@@ -136,11 +136,10 @@ export function VisaCategoriesClient() {
                   )}
                   <span className="relative z-10">{item}</span>
                   <span
-                    className={`relative z-10 rounded-full px-2 py-0.5 text-[0.7rem] font-bold tabular-nums leading-none ${
-                      isActive
-                        ? "bg-primary-foreground/20 text-primary-foreground"
-                        : "bg-background text-body"
-                    }`}
+                    className={`relative z-10 rounded-full px-2 py-0.5 text-[0.7rem] font-bold tabular-nums leading-none ${isActive
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "bg-background text-body"
+                      }`}
                   >
                     {count}
                   </span>
@@ -253,8 +252,20 @@ export function VisaCategoriesClient() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
           variants={reveal}
-          className="relative mt-14 overflow-hidden rounded-3xl bg-primary px-6 py-10 text-primary-foreground sm:mt-16 sm:px-10 sm:py-12 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-14"
+          className="relative mt-14 overflow-hidden rounded-3xl bg-primary/50 px-6 py-10 text-primary-foreground sm:mt-16 sm:px-10 sm:py-12 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-14"
         >
+          <Image
+            src="/images/TW.webp"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 1152px, 100vw"
+            aria-hidden="true"
+            className="pointer-events-none object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/80 to-primary/10"
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -end-16 -top-16 size-56 rounded-full bg-primary-foreground/10 blur-2xl"

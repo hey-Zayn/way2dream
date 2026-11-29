@@ -24,7 +24,7 @@ export const VISA_DESTINATIONS: VisaDestination[] = [
     country: "United Kingdom",
     region: "Europe",
     description: "Build a clear visitor, study, or work application plan for the UK.",
-    image: "/images/about.png",
+    image: "/images/countries/UK.webp",
     imageAlt: "Illustrated travel destinations and an airplane",
   },
   {
@@ -32,7 +32,7 @@ export const VISA_DESTINATIONS: VisaDestination[] = [
     country: "Germany",
     region: "Europe",
     description: "Understand the documents and preparation steps for Germany.",
-    image: "/images/hero.png",
+    image: "/images/countries/Germany.webp",
     imageAlt: "Illustrated travel route across Europe",
   },
   {
@@ -40,7 +40,7 @@ export const VISA_DESTINATIONS: VisaDestination[] = [
     country: "Canada",
     region: "North America",
     description: "Explore a profile-first route toward your Canadian visa goals.",
-    image: "/images/a.png",
+    image: "/images/countries/Canada.webp",
     imageAlt: "Illustrated world map for international travel",
   },
   {
@@ -48,7 +48,7 @@ export const VISA_DESTINATIONS: VisaDestination[] = [
     country: "Australia",
     region: "Oceania",
     description: "Get practical guidance for a well-prepared Australia application.",
-    image: "/images/about.png",
+    image: "/images/countries/Australia.webp",
     imageAlt: "Illustrated travel destinations and an airplane",
   },
   {
@@ -56,7 +56,7 @@ export const VISA_DESTINATIONS: VisaDestination[] = [
     country: "United States",
     region: "North America",
     description: "Prepare your documents and interview story with clear next steps.",
-    image: "/images/hero.png",
+    image: "/images/countries/USA.webp",
     imageAlt: "Illustrated travel route across North America",
   },
   {
@@ -64,7 +64,7 @@ export const VISA_DESTINATIONS: VisaDestination[] = [
     country: "United Arab Emirates",
     region: "Middle East",
     description: "Find focused support for visiting, working, or joining family in the UAE.",
-    image: "/images/a.png",
+    image: "/images/countries/UAE.webp",
     imageAlt: "Illustrated world map for international travel",
   },
   {
@@ -72,7 +72,7 @@ export const VISA_DESTINATIONS: VisaDestination[] = [
     country: "Japan",
     region: "Asia",
     description: "Map your Japan visa preparation around your travel purpose and profile.",
-    image: "/images/about.png",
+    image: "/images/countries/Japan.webp",
     imageAlt: "Illustrated travel destinations and an airplane",
   },
   {
@@ -80,7 +80,7 @@ export const VISA_DESTINATIONS: VisaDestination[] = [
     country: "Malaysia",
     region: "Asia",
     description: "Get a straightforward checklist for your Malaysia application journey.",
-    image: "/images/hero.png",
+    image: "/images/countries/Malaysia.webp",
     imageAlt: "Illustrated travel route across Asia",
   },
 ];

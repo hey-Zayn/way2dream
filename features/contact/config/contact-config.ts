@@ -1,0 +1,1 @@
+export const CONTACT_MAX_BODY_BYTES = 16 * 1024;
