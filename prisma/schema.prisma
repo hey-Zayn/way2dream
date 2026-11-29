@@ -18,3 +18,93 @@ model ContactMessage {
   @@index([createdAt])
   @@index([email])
 }
+
+enum Gender {
+  MALE
+  FEMALE
+  NON_BINARY
+  PREFER_NOT_TO_SAY
+}
+
+enum MaritalStatus {
+  SINGLE
+  MARRIED
+  DIVORCED
+  WIDOWED
+  PREFER_NOT_TO_SAY
+}
+
+enum PreferredContact {
+  PHONE
+  WHATSAPP
+  EMAIL
+}
+
+enum ConsultationType {
+  IN_PERSON
+  PHONE
+  VIDEO
+}
+
+enum AppointmentPlan {
+  CONSULTATION
+  COMPLETE_FILE
+  PREMIUM
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+model Appointment {
+  id                    String             @id @default(cuid())
+  referenceCode         String             @unique @db.VarChar(10)
+  fullName              String             @db.VarChar(80)
+  fatherName            String             @db.VarChar(80)
+  dateOfBirth           DateTime           @db.Date
+  gender                Gender
+  maritalStatus         MaritalStatus
+  city                  String             @db.VarChar(60)
+  cnicEnc               String?            @db.VarChar(300)
+  cnicLast4             String?            @db.Char(4)
+  passportNumberEnc     String?            @db.VarChar(300)
+  passportLast4         String?            @db.Char(4)
+  passportExpiry        DateTime?          @db.Date
+  email                 String             @db.VarChar(254)
+  phone                 String             @db.VarChar(16)
+  whatsapp              String?            @db.VarChar(16)
+  preferredContact      PreferredContact
+  destinationCountry    String             @db.VarChar(80)
+  visaType              String             @db.VarChar(80)
+  travelPurpose         String?            @db.VarChar(500)
+  plannedTravelDate     DateTime?          @db.Date
+  travelers             Int
+  occupation            String             @db.VarChar(80)
+  employer              String?            @db.VarChar(120)
+  incomeRange           String             @db.VarChar(30)
+  previousTravel        String?            @db.VarChar(500)
+  hasRefusal            Boolean
+  refusalDetails        String?            @db.VarChar(1000)
+  consultationType      ConsultationType
+  office                String?            @db.VarChar(100)
+  planId                AppointmentPlan
+  appointmentDate       DateTime           @db.Date
+  timeSlot              String             @db.Char(5)
+  startsAt              DateTime
+  notes                 String?            @db.VarChar(1000)
+  consentAt             DateTime
+  status                AppointmentStatus @default(PENDING)
+  adminNotifiedAt       DateTime?
+  confirmationSentAt    DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  @@index([startsAt])
+  @@index([status])
+  @@index([email])
+  @@index([createdAt])
+}

@@ -13,6 +13,7 @@ jobs:
       EMAIL_USER: ci@example.com
       EMAIL_PASS: ci-build-placeholder
       ADMIN_EMAIL: ci@example.com
+      DATA_ENCRYPTION_KEY: MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA=
       UPSTASH_REDIS_REST_URL: https://ci.invalid
       UPSTASH_REDIS_REST_TOKEN: ci-build-placeholder
     steps:
