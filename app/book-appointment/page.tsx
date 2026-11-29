@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, MessageCircleMore } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
-import { SectionHeader } from "@/components/ui/section-header";
+import { Highlight } from "@/components/ui/section-header";
+import { BookingSidebar } from "@/features/booking/components/booking-sidebar";
+import { BookingWizard } from "@/features/booking/components/booking-wizard";
+import { destinationCountries, planIds, visaTypes } from "@/config/booking";
+import type { BookingInitialValues } from "@/features/booking/types";
 
 export const metadata: Metadata = {
   title: "Book an Appointment | Way2Dream",
@@ -21,31 +22,54 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BookAppointmentPage() {
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+function first(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function BookAppointmentPage({ searchParams }: { searchParams: SearchParams }) {
+  const query = await searchParams;
+  const country = first(query.country);
+  const visaType = first(query.visaType);
+  const plan = first(query.plan);
+  const planParam =
+    plan === "consultation"
+      ? "CONSULTATION"
+      : plan === "complete-file"
+        ? "COMPLETE_FILE"
+        : plan === "premium-recovery"
+          ? "PREMIUM"
+          : plan;
+  const initialValues: BookingInitialValues = {
+    destinationCountry: country && destinationCountries.includes(country) ? country : undefined,
+    visaType:
+      visaType && visaTypes.includes(visaType as (typeof visaTypes)[number])
+        ? (visaType as (typeof visaTypes)[number])
+        : undefined,
+    planId: planIds.includes(planParam as (typeof planIds)[number])
+      ? (planParam as (typeof planIds)[number])
+      : undefined,
+  };
   return (
     <main>
-      <Section tone="soft" className="min-h-[70svh]">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="font-heading text-display font-semibold tracking-tight text-heading">Book an appointment</h1>
-          <SectionHeader
-            className="mt-5"
-            title="Booking opens soon"
-            description="We are preparing a simple way to book your profile assessment. Until then, contact our team and we will help you choose the next step."
-          />
-          <div className="mt-8 flex flex-col justify-center gap-3 min-[480px]:flex-row">
-            <Button asChild variant="primary" size="lg">
-              <Link href="/contact">
-                Contact our team
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild variant="secondary" size="lg">
-              <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">
-                WhatsApp us
-                <MessageCircleMore aria-hidden="true" />
-              </a>
-            </Button>
+      <Section tone="soft" className="pb-12 sm:pb-16">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Book appointment</p>
+          <h1 className="mt-4 font-heading text-display font-semibold tracking-tight text-heading">
+            Book your <Highlight>profile assessment</Highlight>
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
+            Share a little about your plans and we&apos;ll help you understand the clearest next step.
+          </p>
+        </div>
+      </Section>
+      <Section className="pt-8 sm:pt-12">
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.7fr)]">
+          <div className="min-w-0">
+            <BookingWizard initialValues={initialValues} />
           </div>
+          <BookingSidebar />
         </div>
       </Section>
     </main>
