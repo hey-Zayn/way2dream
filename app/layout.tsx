@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { Navbar } from "@/components/layout/(Others)/Navbar";
+import { Navbar } from "@/components/layout/(Others)/Navbar/Navbar";
 import { Footer } from "@/components/layout/(Others)/Footer";
 
 export const metadata: Metadata = {

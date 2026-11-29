@@ -45,6 +45,8 @@ export default function BookAppointmentPage({ searchParams }: { searchParams: Se
           </p>
         </div>
       </Section>
+
+
       <Section className="pt-8 sm:pt-12">
         <div className="grid min-w-0 items-start gap-8 lg:-mt-24 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
           <div className="min-w-0">

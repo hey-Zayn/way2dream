@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-/** Logo lives in /public/images/logo/logot.png */
+/** Logo lives in /public/images/logo/logo-t.png */
 export function NavbarLogo() {
     return (
         <Link
