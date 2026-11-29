@@ -71,7 +71,7 @@ export function StatsBar() {
   return (
     <section
       aria-label="Key consultancy metrics"
-      className="border-y border-border/70 bg-gradient-to-r from-[#083B8A] via-[#0B5ED7] to-[#083B8A] py-9 text-white sm:py-11"
+      className="border-y border-border/70 bg-linear-to-r from-brand-deep via-brand-bright to-brand-deep py-9 text-white sm:py-11"
     >
       <motion.div
         variants={containerVariants}

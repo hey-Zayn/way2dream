@@ -25,6 +25,8 @@
   --color-navy-900: #0b1f4b;
   --color-blue-600: #1d4ed8;
   --color-blue-700: #1e40af;
+  --color-brand-deep: #083b8a;
+  --color-brand-bright: #0b5ed7;
   --color-sky-50: #eaf2ff;
   --color-accent-500: #f59e0b;
   --color-slate-600: #475569;
@@ -84,11 +86,20 @@
   --font-body: "Switzer", system-ui, sans-serif;
   --font-sans: "Switzer", system-ui, sans-serif;
 
-  /* One radius scale: use rounded-sm in components. */
+  /* Design-system shape, elevation, and type tokens. */
   --radius-sm: 0.25rem;
-  --radius-md: 0.25rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.25rem;
+  --radius-pill: 9999px;
+  --radius-card: 1.5rem;
+  --radius-media: 1rem;
+  --shadow-card: 0 1rem 2.5rem -1.5rem rgb(8 59 138 / 0.28);
+  --shadow-float: 0 1.5rem 3rem -1.5rem rgb(8 59 138 / 0.32);
+  --shadow-cta: 0 0.75rem 1.5rem -0.75rem rgb(11 94 215 / 0.45);
+  --text-display: clamp(3rem, 7vw, 6rem);
+  --text-display--line-height: 0.98;
+  --text-h2: clamp(2rem, 4vw, 3.25rem);
+  --text-h2--line-height: 1.08;
+  --text-h3: clamp(1.5rem, 2.5vw, 2rem);
+  --text-h3--line-height: 1.15;
 }
 
 @layer base {
