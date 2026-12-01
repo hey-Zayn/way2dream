@@ -2,7 +2,7 @@ import { randomInt } from "node:crypto";
 import { AppointmentPlan, ConsultationType, Gender, MaritalStatus, PreferredContact } from "@prisma/client";
 import { db } from "@/lib/db";
 import { encryptField } from "@/lib/crypto";
-import type { BookingInput } from "@/features/booking/schemas/booking-schema";
+import type { BookingInput } from "@/features/booking/types";
 import { toStartsAt } from "@/features/booking/lib/slots";
 
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -57,14 +57,10 @@ export async function createAppointment(input: BookingInput) {
     consentAt: new Date(),
   };
 
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    try {
-      return await db.appointment.create({ data });
-    } catch (error) {
-      if (!isUniqueError(error)) throw error;
-      if (attempt === 2) throw new SlotTakenError();
-      data.referenceCode = referenceCode();
-    }
+  try {
+    return await db.appointment.create({ data });
+  } catch (error) {
+    if (isUniqueError(error)) throw new SlotTakenError();
+    throw error;
   }
-  throw new Error("Unable to create appointment.");
 }

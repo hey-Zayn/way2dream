@@ -1,14 +1,15 @@
 import { z } from "zod";
 import { incomeRanges } from "@/config/booking";
+import { optionalField } from "./optional-field";
 
 export const profileSchema = z
   .object({
     occupation: z.string().trim().min(2).max(80),
-    employer: z.string().trim().max(120).optional(),
+    employer: optionalField(z.string().trim().max(120)),
     incomeRange: z.enum(incomeRanges),
-    previousTravel: z.string().trim().max(500).optional(),
+    previousTravel: optionalField(z.string().trim().max(500)),
     hasRefusal: z.boolean(),
-    refusalDetails: z.string().trim().max(1000).optional(),
+    refusalDetails: optionalField(z.string().trim().max(1000)),
   })
   .strict()
   .superRefine((value, context) => {

@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { destinationCountries, visaTypes } from "@/config/booking";
+import { optionalField } from "./optional-field";
+import { isoDate } from "./iso-date";
 
 export const visaSchema = z
   .object({
@@ -7,15 +9,13 @@ export const visaSchema = z
       .string()
       .refine((value) => destinationCountries.includes(value), "Choose a supported destination."),
     visaType: z.enum(visaTypes),
-    travelPurpose: z.string().trim().max(500).optional(),
-    plannedTravelDate: z
-      .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/)
-      .refine(
+    travelPurpose: optionalField(z.string().trim().max(500)),
+    plannedTravelDate: optionalField(
+      isoDate.refine(
         (value) => new Date(`${value}T00:00:00Z`) >= new Date(new Date().toISOString().slice(0, 10)),
         "Date cannot be in the past.",
-      )
-      .optional(),
+      ),
+    ),
     travelers: z.number().int().min(1).max(10),
   })
   .strict();

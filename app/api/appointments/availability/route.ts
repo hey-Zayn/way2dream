@@ -10,8 +10,7 @@ const dateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/)
   .refine((value) => !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime()), "Invalid date.");
-const clientKey = (request: Request) =>
-  request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? request.headers.get("x-real-ip") ?? "unknown";
+import { clientKey } from "@/lib/api/client-key";
 
 async function getAvailability(request: Request) {
   const date = dateSchema.safeParse(new URL(request.url).searchParams.get("date"));

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { genders, maritalStatuses } from "@/config/booking";
+import { isoDate } from "./iso-date";
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.");
 const validBirthDate = isoDate.refine((value) => {
   const date = new Date(`${value}T00:00:00Z`);
   const now = new Date();
