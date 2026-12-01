@@ -7,8 +7,15 @@ export function withApiErrorHandling(handler: ApiHandler): ApiHandler {
     try {
       return await handler(request);
     } catch (error: unknown) {
-      if (error instanceof ApiError)
+      if (error instanceof ApiError) {
+        console.error("[api] error", {
+          status: error.status,
+          code: error.code,
+          message: error.message,
+          url: request.url,
+        });
         return Response.json({ ok: false, message: error.message, code: error.code }, { status: error.status });
+      }
       const details = typeof error === "object" && error !== null ? (error as { name?: unknown; code?: unknown }) : {};
       console.error("[api] unhandled", {
         name: typeof details.name === "string" ? details.name : "UnknownError",

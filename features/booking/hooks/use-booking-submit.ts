@@ -25,7 +25,8 @@ export function useBookingSubmit(
       } catch (error: unknown) {
         const status = getBookingApiStatus(error);
         const body = getBookingApiError(error);
-        if (status === 400 && body?.fieldErrors) {
+        console.error("[booking] submit failed", { status, body, error });
+        if (status === 400 && body?.fieldErrors && Object.keys(body.fieldErrors).length > 0) {
           Object.entries(body.fieldErrors).forEach(([field, message]) =>
             methods.setError(field as keyof BookingFormValues, { message }),
           );
@@ -50,6 +51,9 @@ export function useBookingSubmit(
         showError(dispatch, message, status === 429 ? "rate_limit" : status ? "server" : "network");
       }
     },
-    () => showError(dispatch, "Please complete the required fields before sending your request.", "validation"),
+    (errors) => {
+      console.error("[booking] client validation failed", errors);
+      showError(dispatch, "Please complete the required fields before sending your request.", "validation");
+    },
   );
 }

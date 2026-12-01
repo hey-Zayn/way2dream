@@ -69,7 +69,16 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
           className="grid min-w-0"
         >
           <div aria-hidden="true" className="sr-only">
-            <input tabIndex={-1} autoComplete="off" aria-hidden="true" {...methods.register("hpToken")} />
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="new-password"
+              aria-hidden="true"
+              readOnly
+              data-lpignore="true"
+              data-form-type="other"
+              {...methods.register("hpToken")}
+            />
           </div>
           <div className={`border-b border-border py-5 sm:py-6 ${bookingZonePadding}`}>
             <BookingStepper
