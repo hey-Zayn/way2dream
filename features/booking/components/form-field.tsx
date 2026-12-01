@@ -1,19 +1,5 @@
-import type { ReactNode } from "react";
 import { CircleAlert } from "lucide-react";
-
-export type FormControlProps = {
-  id: string;
-  "aria-describedby"?: string;
-  "aria-invalid"?: boolean;
-};
-
-type FormFieldProps = {
-  id: string;
-  label: string;
-  hint?: string;
-  error?: string;
-  children: (props: FormControlProps) => ReactNode;
-};
+import type { FormFieldProps, FormFieldsetProps } from "@/features/booking/types";
 
 export function FormField({ id, label, hint, error, children }: FormFieldProps) {
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
@@ -38,19 +24,7 @@ export function FormField({ id, label, hint, error, children }: FormFieldProps) 
   );
 }
 
-export function FormFieldset({
-  id,
-  legend,
-  hint,
-  error,
-  children,
-}: {
-  id?: string;
-  legend: string;
-  hint?: string;
-  error?: string;
-  children: ReactNode;
-}) {
+export function FormFieldset({ id, legend, hint, error, children }: FormFieldsetProps) {
   const base = id ?? "fieldset";
   const describedBy =
     [hint ? `${base}-hint` : null, error ? `${base}-error` : null].filter(Boolean).join(" ") || undefined;

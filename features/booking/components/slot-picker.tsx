@@ -2,7 +2,7 @@
 
 import { Check, Circle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { AvailableSlot } from "@/features/booking/hooks/use-slot-availability";
+import type { AvailableSlot } from "@/features/booking/types";
 
 export function formatSlotLabel(time: string) {
   const [hours, minutes] = time.split(":").map(Number);

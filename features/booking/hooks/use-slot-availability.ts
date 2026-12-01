@@ -1,9 +1,8 @@
 "use client";
 
 import { startTransition, useEffect, useState } from "react";
-
-export type AvailableSlot = { time: string; available: boolean };
-type SlotState = { slots: AvailableSlot[]; loading: boolean; error: string | null; refetch: () => void };
+import { fetchAvailability } from "@/features/booking/api/booking-api";
+import type { SlotState } from "@/features/booking/types";
 
 export function useSlotAvailability(date?: string, refreshToken = 0): SlotState {
   const [retry, setRetry] = useState(0);
@@ -19,15 +18,7 @@ export function useSlotAvailability(date?: string, refreshToken = 0): SlotState 
     }
     const controller = new AbortController();
     startTransition(() => setState({ slots: [], loading: true, error: null }));
-    fetch(`/api/appointments/availability?date=${encodeURIComponent(date)}`, {
-      signal: controller.signal,
-      cache: "no-store",
-    })
-      .then(async (response) => {
-        const body = (await response.json()) as { ok?: boolean; slots?: AvailableSlot[] };
-        if (!response.ok || !body.ok) throw new Error("Availability unavailable.");
-        return body.slots ?? [];
-      })
+    fetchAvailability(date, controller.signal)
       .then((slots) => setState({ slots, loading: false, error: null }))
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") return;

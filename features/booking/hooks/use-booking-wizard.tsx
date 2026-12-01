@@ -1,26 +1,7 @@
 "use client";
 
 import { createContext, useContext, useReducer, type ReactNode } from "react";
-import type { BookingErrorKind, BookingResult, BookingStep, SubmitStatus } from "@/features/booking/types";
-
-type WizardState = {
-  currentStep: BookingStep;
-  completed: BookingStep[];
-  status: SubmitStatus;
-  result?: BookingResult;
-  message?: string;
-  errorKind?: BookingErrorKind;
-  availabilityVersion: number;
-};
-export type WizardAction =
-  | { type: "next" }
-  | { type: "back" }
-  | { type: "go"; step: BookingStep }
-  | { type: "submit" }
-  | { type: "success"; result: BookingResult }
-  | { type: "error"; message: string; errorKind: BookingErrorKind }
-  | { type: "refreshAvailability" }
-  | { type: "reset" };
+import type { BookingStep, WizardAction, WizardState } from "@/features/booking/types";
 const initialState: WizardState = { currentStep: 1, completed: [], status: "idle", availabilityVersion: 0 };
 
 export function reducer(state: WizardState, action: WizardAction): WizardState {

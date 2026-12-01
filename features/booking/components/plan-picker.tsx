@@ -2,7 +2,7 @@
 
 import { pricingPlans } from "@/components/layout/(Home)/landing-sections-data";
 import { ChoiceCards } from "@/features/booking/components/choice-cards";
-import type { FormControlProps } from "@/features/booking/components/form-field";
+import type { FormControlProps } from "@/features/booking/types";
 
 const planMap = {
   consultation: "CONSULTATION",

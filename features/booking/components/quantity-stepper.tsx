@@ -2,7 +2,7 @@
 
 import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { FormControlProps } from "@/features/booking/components/form-field";
+import type { FormControlProps } from "@/features/booking/types";
 
 export function QuantityStepper({
   value,

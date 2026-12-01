@@ -8,7 +8,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { destinationCountries } from "@/config/booking";
 import { COUNTRIES } from "@/features/landing/data/countries";
-import type { FormControlProps } from "@/features/booking/components/form-field";
+import type { FormControlProps } from "@/features/booking/types";
 import type { BookingFormValues } from "@/features/booking/types";
 
 const regionOrder = ["North America", "Europe", "Asia", "Middle East", "Oceania", "Other"] as const;

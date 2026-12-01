@@ -4,15 +4,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { Check } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { BookingFormValues } from "@/features/booking/types";
-import type { LucideIcon } from "lucide-react";
-import type { FormControlProps } from "@/features/booking/components/form-field";
-
-type ChoiceCardsProps = {
-  name: keyof BookingFormValues;
-  options: readonly { value: string; label: string; description?: string; icon?: LucideIcon }[];
-  booleanValues?: boolean;
-  columns?: 2 | 3;
-} & Partial<FormControlProps>;
+import type { ChoiceCardsProps } from "@/features/booking/types";
 
 export function ChoiceCards({ name, options, booleanValues = false, columns = 2, id, ...aria }: ChoiceCardsProps) {
   const { control } = useFormContext<BookingFormValues>();

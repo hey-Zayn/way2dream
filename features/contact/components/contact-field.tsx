@@ -1,23 +1,7 @@
 import { useId } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-
-type ContactFieldProps = {
-  label: string;
-  name: string;
-  value: string;
-  onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
-  error?: string;
-  required?: boolean;
-  type?: React.ComponentProps<"input">["type"];
-  autoComplete?: string;
-  placeholder?: string;
-  maxLength?: number;
-  minLength?: number;
-  multiline?: boolean;
-  rows?: number;
-  className?: string;
-};
+import type { ContactFieldProps } from "@/features/contact/types/contact-types";
 
 export function ContactField({
   label,

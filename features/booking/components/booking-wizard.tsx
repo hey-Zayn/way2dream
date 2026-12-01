@@ -14,18 +14,13 @@ import { BookingFormAlert } from "@/features/booking/components/booking-form-ale
 import type { BookingFormValues, BookingInitialValues, BookingInput } from "@/features/booking/types";
 import { bookingZonePadding } from "@/features/booking/lib/layout";
 import { useBookingCard } from "@/features/booking/hooks/use-booking-card";
-import { notifyToast } from "@/components/ui/sonner-notify";
-import { BookingToaster } from "@/features/booking/components/booking-toaster";
 import { bookingDefaultValues } from "@/features/booking/lib/form-default-values";
 
 export function BookingWizard({ initialValues }: { initialValues?: BookingInitialValues }) {
   return (
-    <>
-      <BookingWizardProvider>
-        <BookingForm initialValues={initialValues} />
-      </BookingWizardProvider>
-      <BookingToaster />
-    </>
+    <BookingWizardProvider>
+      <BookingForm initialValues={initialValues} />
+    </BookingWizardProvider>
   );
 }
 
@@ -56,7 +51,6 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
         message,
         errorKind: "validation",
       });
-      notifyToast("error", message);
     }
   }
   function resetWizard() {
@@ -75,7 +69,7 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
           className="grid min-w-0"
         >
           <div aria-hidden="true" className="sr-only">
-            <input tabIndex={-1} autoComplete="off" {...methods.register("website")} />
+            <input tabIndex={-1} autoComplete="off" aria-hidden="true" {...methods.register("hpToken")} />
           </div>
           <div className={`border-b border-border py-5 sm:py-6 ${bookingZonePadding}`}>
             <BookingStepper

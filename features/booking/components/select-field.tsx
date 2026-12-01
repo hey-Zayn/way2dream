@@ -2,16 +2,7 @@
 
 import { Controller, useFormContext } from "react-hook-form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import type { BookingFormValues } from "@/features/booking/types";
-
-type SelectFieldProps = {
-  name: keyof BookingFormValues;
-  placeholder: string;
-  options: readonly string[];
-  id?: string;
-  "aria-describedby"?: string;
-  "aria-invalid"?: boolean;
-};
+import type { BookingFormValues, SelectFieldProps } from "@/features/booking/types";
 
 export function SelectField({ name, placeholder, options, id, ...aria }: SelectFieldProps) {
   const { control } = useFormContext<BookingFormValues>();

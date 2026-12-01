@@ -6,6 +6,6 @@ export function bookingDefaultValues(initialValues?: BookingInitialValues): Part
     travelers: initialValues?.travelers ?? 1,
     hasRefusal: initialValues?.hasRefusal ?? false,
     consent: false as true,
-    website: "",
+    hpToken: "",
   };
 }
