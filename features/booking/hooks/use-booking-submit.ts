@@ -1,9 +1,7 @@
 "use client";
-
 import type { BookingErrorKind, BookingFormValues, SubmitMethods, WizardAction } from "@/features/booking/types";
 import { fieldStep } from "@/features/booking/data/step-fields";
 import { createAppointment, getBookingApiError, getBookingApiStatus } from "@/features/booking/api/booking-api";
-
 function showError(dispatch: React.Dispatch<WizardAction>, message: string, errorKind: BookingErrorKind) {
   dispatch({ type: "error", message, errorKind });
 }

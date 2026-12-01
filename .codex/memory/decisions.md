@@ -29,4 +29,5 @@
 - 2026-11-29: Booking emails run after the response and update delivery timestamps independently; failed delivery is logged only by reference and error name, with retry via BullMQ later.
 - 2026-11-29: Booking income is stored as configured ranges, appointment times use Asia/Karachi fixed UTC+05:00, and pricing/destination option names are shared in booking config without changing landing visuals.
 - 2026-11-29: Added the shadcn Command wrapper and its `cmdk` dependency for the booking country combobox; this keeps search keyboard-accessible through the approved library instead of custom dropdown behavior.
-- 2026-11-30: Added `sonner` through the shadcn toast wrapper for booking submission feedback; it provides accessible success/error notifications without custom toast state or a new backend dependency.
+- 2026-12-01: Booking browser HTTP uses Axios through a feature API wrapper; committed tests are removed and verification is one-time in ignored `.tmp-tests/`.
+- 2026-12-01: Booking sends admin-only email after persistence, and public POST origin validation compares the Origin host with the forwarded/request host.
