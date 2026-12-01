@@ -17,4 +17,13 @@ export type BookingResult = {
   };
 };
 
+export type BookingApiBody = {
+  ok?: boolean;
+  referenceCode?: string;
+  appointment?: BookingResult["appointment"];
+  message?: string;
+  code?: string;
+  fieldErrors?: Record<string, string>;
+};
+
 export type BookingStep = 1 | 2 | 3 | 4 | 5 | 6;

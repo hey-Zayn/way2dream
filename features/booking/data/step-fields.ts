@@ -6,7 +6,7 @@ import { visaFields } from "@/features/booking/schemas/visa-schema";
 import type { BookingStep } from "@/features/booking/types";
 
 export const stepFields = {
-  1: personalFields,
+  1: [...personalFields, "cnic", "passportNumber", "passportExpiry"] as const,
   2: contactFields,
   3: visaFields,
   4: profileFields,

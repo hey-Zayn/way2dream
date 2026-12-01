@@ -11,11 +11,11 @@ export function StepHeading({ step, title, description }: { step: number; title:
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="scroll-mt-28 font-heading text-h2 font-semibold tracking-tight text-heading focus:outline-none"
+        className="scroll-mt-24 font-heading text-h3 font-semibold leading-tight tracking-tight text-heading focus:outline-none"
       >
         {title}
       </h2>
-      <p className="max-w-2xl text-sm leading-relaxed text-body">{description}</p>
+      <p className="max-w-prose text-base leading-relaxed text-body">{description}</p>
     </div>
   );
 }

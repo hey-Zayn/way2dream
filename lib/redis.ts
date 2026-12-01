@@ -16,7 +16,7 @@ export const contactRateLimiter = new Ratelimit({
 
 export const appointmentRateLimiter = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(5, "1 h"),
+  limiter: Ratelimit.slidingWindow(5, "5 m"),
   analytics: false,
   prefix: "way2dream:rate-limit",
 });

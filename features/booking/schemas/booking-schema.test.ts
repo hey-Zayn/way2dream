@@ -42,4 +42,16 @@ describe("booking schema", () => {
     ).toBe(true);
     expect(bookingSchema.safeParse({ ...valid, unknown: true }).success).toBe(false);
   });
+
+  it("accepts browser-empty optional fields", () => {
+    const result = bookingSchema.safeParse({
+      ...valid,
+      cnic: "",
+      passportNumber: "",
+      passportExpiry: "",
+      whatsapp: "",
+    });
+
+    expect(result.success).toBe(true);
+  });
 });

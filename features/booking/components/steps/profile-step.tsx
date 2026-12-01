@@ -3,10 +3,11 @@
 import { useFormContext } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { FormField, FormFieldset } from "@/features/booking/components/form-field";
-import { SelectField } from "@/features/booking/components/select-field";
 import { ChoiceCards } from "@/features/booking/components/choice-cards";
-import { StepHeading } from "@/features/booking/components/step-heading";
+import { FormField, FormFieldset } from "@/features/booking/components/form-field";
+import { FormGrid } from "@/features/booking/components/form-grid";
+import { StepLayout } from "@/features/booking/components/step-layout";
+import { SelectField } from "@/features/booking/components/select-field";
 import { fieldError } from "@/features/booking/components/field-error";
 import { incomeRanges } from "@/config/booking";
 import type { BookingFormValues } from "@/features/booking/types";
@@ -19,13 +20,12 @@ export function ProfileStep() {
   } = useFormContext<BookingFormValues>();
   const hasRefusal = watch("hasRefusal");
   return (
-    <div className="grid gap-y-6">
-      <StepHeading
-        step={4}
-        title="Share your profile"
-        description="Honest context helps us identify the right preparation priorities."
-      />
-      <div className="grid gap-5 sm:grid-cols-2">
+    <StepLayout
+      step={4}
+      title="Share your profile"
+      description="Honest context helps us identify the right preparation priorities."
+    >
+      <FormGrid>
         <FormField id="occupation" label="Occupation" error={fieldError(errors, "occupation")}>
           {(props) => <Input {...props} {...register("occupation")} />}
         </FormField>
@@ -38,7 +38,7 @@ export function ProfileStep() {
         <FormField id="previousTravel" label="Previous travel (optional)" error={fieldError(errors, "previousTravel")}>
           {(props) => <Textarea rows={3} {...props} {...register("previousTravel")} />}
         </FormField>
-        <div className="sm:col-span-2">
+        <FormGrid.Full>
           <FormFieldset id="hasRefusal" legend="Previous visa refusal" error={fieldError(errors, "hasRefusal")}>
             <ChoiceCards
               name="hasRefusal"
@@ -53,15 +53,15 @@ export function ProfileStep() {
               ]}
             />
           </FormFieldset>
-        </div>
+        </FormGrid.Full>
         {hasRefusal ? (
-          <div className="sm:col-span-2">
+          <FormGrid.Full>
             <FormField id="refusalDetails" label="Refusal details" error={fieldError(errors, "refusalDetails")}>
               {(props) => <Textarea rows={4} {...props} {...register("refusalDetails")} />}
             </FormField>
-          </div>
+          </FormGrid.Full>
         ) : null}
-      </div>
-    </div>
+      </FormGrid>
+    </StepLayout>
   );
 }

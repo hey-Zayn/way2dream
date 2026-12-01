@@ -1,28 +1,19 @@
 "use client";
 
-import { Phone, UserRound, Video } from "lucide-react";
 import { useMemo } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { Textarea } from "@/components/ui/textarea";
 import { FormField, FormFieldset } from "@/features/booking/components/form-field";
-import { SelectField } from "@/features/booking/components/select-field";
-import { ChoiceCards } from "@/features/booking/components/choice-cards";
-import { PlanPicker } from "@/features/booking/components/plan-picker";
+import { FormGrid } from "@/features/booking/components/form-grid";
+import { StepLayout } from "@/features/booking/components/step-layout";
+import { ScheduleOptions } from "@/features/booking/components/schedule-options";
 import { BookingCalendar } from "@/features/booking/components/booking-calendar";
-import { SlotPicker } from "@/features/booking/components/slot-picker";
-import { StepHeading } from "@/features/booking/components/step-heading";
+import { SlotPicker, formatSlotLabel } from "@/features/booking/components/slot-picker";
 import { fieldError } from "@/features/booking/components/field-error";
 import { useSlotAvailability } from "@/features/booking/hooks/use-slot-availability";
 import { useBookingWizard } from "@/features/booking/hooks/use-booking-wizard";
-import { siteConfig } from "@/config/site";
 import { formatDateLong, getBookingDateBounds, toDateKey } from "@/features/booking/lib/dates";
 import type { BookingFormValues } from "@/features/booking/types";
-
-const typeOptions = [
-  { value: "IN_PERSON", label: "In person", description: "Meet at our office", icon: UserRound },
-  { value: "PHONE", label: "Phone call", description: "Speak by phone", icon: Phone },
-  { value: "VIDEO", label: "Video call", description: "Meet online", icon: Video },
-] as const;
 
 export function ScheduleStep() {
   const {
@@ -33,6 +24,7 @@ export function ScheduleStep() {
   } = useFormContext<BookingFormValues>();
   const { state } = useBookingWizard();
   const date = watch("appointmentDate");
+  const time = watch("timeSlot");
   const availability = useSlotAvailability(date, state.availabilityVersion);
   const bounds = useMemo(() => getBookingDateBounds(), []);
   const disabledDays = useMemo(
@@ -40,38 +32,20 @@ export function ScheduleStep() {
     [bounds],
   );
   return (
-    <div className="grid gap-y-6">
-      <StepHeading
-        step={5}
-        title="Choose a time that works"
-        description="Select how you would like to meet, then choose an available Pakistan Standard Time slot."
-      />
-      <div className="grid gap-5">
-        <FormFieldset id="consultationType" legend="Consultation type" error={fieldError(errors, "consultationType")}>
-          <ChoiceCards name="consultationType" options={typeOptions} />
-        </FormFieldset>
-        {siteConfig.offices.length ? (
-          <FormField id="office" label="Office" error={fieldError(errors, "office")}>
-            {(props) => (
-              <SelectField
-                name="office"
-                placeholder="Choose an office"
-                options={siteConfig.offices.map((office) => office.name)}
-                {...props}
-              />
-            )}
-          </FormField>
-        ) : null}
-        <FormFieldset id="planId" legend="Choose a support plan" error={fieldError(errors, "planId")}>
-          <PlanPicker />
-        </FormFieldset>
-        <FormField id="appointmentDate" label="Appointment date" error={fieldError(errors, "appointmentDate")}>
-          {(props) => (
+    <StepLayout
+      step={5}
+      title="Choose a time that works"
+      description="Select how you would like to meet, then choose an available Pakistan Standard Time slot."
+    >
+      <FormGrid>
+        <ScheduleOptions errors={errors} />
+        <FormGrid.Full>
+          <FormFieldset id="appointmentDate" legend="Appointment date" error={fieldError(errors, "appointmentDate")}>
             <Controller
               name="appointmentDate"
               control={control}
               render={({ field }) => (
-                <div {...props} className="rounded-media bg-surface-soft p-2 sm:p-3">
+                <div className="rounded-media border border-border bg-surface-soft p-2 sm:p-3">
                   <BookingCalendar
                     mode="single"
                     selected={field.value ? new Date(`${field.value}T00:00:00`) : undefined}
@@ -81,11 +55,15 @@ export function ScheduleStep() {
                 </div>
               )}
             />
-          )}
-        </FormField>
-        {date ? <p className="-mt-2 text-sm font-semibold text-heading">Chosen date: {formatDateLong(date)}</p> : null}
-        <FormField id="timeSlot" label="Available time" error={fieldError(errors, "timeSlot")}>
-          {() => (
+          </FormFieldset>
+        </FormGrid.Full>
+        <FormGrid.Full>
+          <FormFieldset
+            id="timeSlot"
+            legend="Available time"
+            hint="Times shown in Pakistan Standard Time"
+            error={fieldError(errors, "timeSlot")}
+          >
             <Controller
               name="timeSlot"
               control={control}
@@ -99,12 +77,21 @@ export function ScheduleStep() {
                 />
               )}
             />
-          )}
-        </FormField>
-        <FormField id="notes" label="Anything else we should know? (optional)" error={fieldError(errors, "notes")}>
-          {(props) => <Textarea rows={4} {...props} {...register("notes")} />}
-        </FormField>
-      </div>
-    </div>
+          </FormFieldset>
+        </FormGrid.Full>
+        {date && time ? (
+          <FormGrid.Full>
+            <div className="rounded-media border border-primary/20 bg-primary/5 p-4 text-sm font-semibold text-heading">
+              {formatDateLong(date)} · {formatSlotLabel(time)} (PKT)
+            </div>
+          </FormGrid.Full>
+        ) : null}
+        <FormGrid.Full>
+          <FormField id="notes" label="Anything else we should know? (optional)" error={fieldError(errors, "notes")}>
+            {(props) => <Textarea rows={4} {...props} {...register("notes")} />}
+          </FormField>
+        </FormGrid.Full>
+      </FormGrid>
+    </StepLayout>
   );
 }

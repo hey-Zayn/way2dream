@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CircleAlert } from "lucide-react";
 
 export type FormControlProps = {
   id: string;
@@ -17,18 +18,19 @@ type FormFieldProps = {
 export function FormField({ id, label, hint, error, children }: FormFieldProps) {
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
   return (
-    <div className="grid gap-2">
+    <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-sm font-semibold text-heading">
         {label}
       </label>
       {hint ? (
-        <p id={`${id}-hint`} className="text-xs leading-relaxed text-body">
+        <p id={`${id}-hint`} className="text-sm leading-relaxed text-body">
           {hint}
         </p>
       ) : null}
       {children({ id, "aria-describedby": describedBy, "aria-invalid": error ? true : undefined })}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-xs font-medium text-danger">
+        <p id={`${id}-error`} role="alert" className="flex items-center gap-1 text-sm font-medium text-danger">
+          <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
           {error}
         </p>
       ) : null}
@@ -53,16 +55,17 @@ export function FormFieldset({
   const describedBy =
     [hint ? `${base}-hint` : null, error ? `${base}-error` : null].filter(Boolean).join(" ") || undefined;
   return (
-    <fieldset className="grid gap-2" aria-describedby={describedBy} aria-invalid={error ? true : undefined}>
+    <fieldset className="flex flex-col gap-2" aria-describedby={describedBy} aria-invalid={error ? true : undefined}>
       <legend className="text-sm font-semibold text-heading">{legend}</legend>
       {hint ? (
-        <p id={`${base}-hint`} className="text-xs leading-relaxed text-body">
+        <p id={`${base}-hint`} className="text-sm leading-relaxed text-body">
           {hint}
         </p>
       ) : null}
       {children}
       {error ? (
-        <p id={`${base}-error`} role="alert" className="text-xs font-medium text-danger">
+        <p id={`${base}-error`} role="alert" className="flex items-center gap-1 text-sm font-medium text-danger">
+          <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
           {error}
         </p>
       ) : null}

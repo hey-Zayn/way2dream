@@ -1,6 +1,7 @@
 "use client";
 
 import { Controller, useFormContext } from "react-hook-form";
+import { Check } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { BookingFormValues } from "@/features/booking/types";
 import type { LucideIcon } from "lucide-react";
@@ -10,9 +11,10 @@ type ChoiceCardsProps = {
   name: keyof BookingFormValues;
   options: readonly { value: string; label: string; description?: string; icon?: LucideIcon }[];
   booleanValues?: boolean;
+  columns?: 2 | 3;
 } & Partial<FormControlProps>;
 
-export function ChoiceCards({ name, options, booleanValues = false, id, ...aria }: ChoiceCardsProps) {
+export function ChoiceCards({ name, options, booleanValues = false, columns = 2, id, ...aria }: ChoiceCardsProps) {
   const { control } = useFormContext<BookingFormValues>();
   return (
     <Controller
@@ -24,7 +26,7 @@ export function ChoiceCards({ name, options, booleanValues = false, id, ...aria 
           onValueChange={(value) => field.onChange(booleanValues ? value === "true" : value)}
           id={id}
           {...aria}
-          className="grid gap-3 sm:grid-cols-2"
+          className={`grid gap-3 ${columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
         >
           {options.map((option) => (
             <label
@@ -40,6 +42,9 @@ export function ChoiceCards({ name, options, booleanValues = false, id, ...aria 
                   <span className="text-xs leading-relaxed text-body">{option.description}</span>
                 ) : null}
               </span>
+              {String(field.value) === option.value ? (
+                <Check className="ms-auto size-5 shrink-0 text-primary" aria-hidden="true" />
+              ) : null}
             </label>
           ))}
         </RadioGroup>

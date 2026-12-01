@@ -16,10 +16,7 @@ type RootLayoutProps = Readonly<{
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html
-      lang="en"
-      className={cn("h-full", "antialiased")}
-    >
+    <html lang="en" className={cn("h-full", "antialiased")}>
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}

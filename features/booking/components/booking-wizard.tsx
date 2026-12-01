@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { bookingSchema } from "@/features/booking/schemas/booking-schema";
@@ -13,12 +12,20 @@ import { BookingStepContent } from "@/features/booking/components/booking-step-c
 import { BookingWizardActions } from "@/features/booking/components/booking-wizard-actions";
 import { BookingFormAlert } from "@/features/booking/components/booking-form-alert";
 import type { BookingFormValues, BookingInitialValues, BookingInput } from "@/features/booking/types";
+import { bookingZonePadding } from "@/features/booking/lib/layout";
+import { useBookingCard } from "@/features/booking/hooks/use-booking-card";
+import { notifyToast } from "@/components/ui/sonner-notify";
+import { BookingToaster } from "@/features/booking/components/booking-toaster";
+import { bookingDefaultValues } from "@/features/booking/lib/form-default-values";
 
 export function BookingWizard({ initialValues }: { initialValues?: BookingInitialValues }) {
   return (
-    <BookingWizardProvider>
-      <BookingForm initialValues={initialValues} />
-    </BookingWizardProvider>
+    <>
+      <BookingWizardProvider>
+        <BookingForm initialValues={initialValues} />
+      </BookingWizardProvider>
+      <BookingToaster />
+    </>
   );
 }
 
@@ -26,28 +33,14 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
   const methods = useForm<BookingFormValues, unknown, BookingInput>({
     resolver: zodResolver(bookingSchema),
     mode: "onTouched",
-    defaultValues: {
-      ...initialValues,
-      travelers: initialValues?.travelers ?? 1,
-      hasRefusal: initialValues?.hasRefusal ?? false,
-      consent: false as true,
-      website: "",
-    },
+    defaultValues: bookingDefaultValues(initialValues),
   });
   const { state, dispatch } = useBookingWizard();
   const { formState, trigger, reset, clearErrors } = methods;
   const values = useWatch({ control: methods.control });
-  const submit = useBookingSubmit(methods, dispatch);
-  const cardRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!formState.isDirty || state.status === "success") return;
-    const warn = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = "";
-    };
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [formState.isDirty, state.status]);
+  const resetForm = () => reset(bookingDefaultValues(initialValues));
+  const submit = useBookingSubmit(methods, dispatch, resetForm);
+  const cardRef = useBookingCard(formState.isDirty, state.status, state.currentStep);
   async function next() {
     clearErrors();
     if (state.currentStep === 6) {
@@ -56,26 +49,18 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
     }
     const valid = await trigger(stepFields[state.currentStep], { shouldFocus: true });
     if (valid) dispatch({ type: "next" });
-    else
+    else {
+      const message = `Please fix ${Object.keys(methods.formState.errors).length} fields to continue.`;
       dispatch({
         type: "error",
-        message: `Please fix ${Object.keys(methods.formState.errors).length} fields to continue.`,
+        message,
         errorKind: "validation",
       });
+      notifyToast("error", message);
+    }
   }
-  useEffect(() => {
-    if (state.currentStep === 1) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    cardRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-  }, [state.currentStep]);
   function resetWizard() {
-    reset({
-      ...initialValues,
-      travelers: initialValues?.travelers ?? 1,
-      hasRefusal: false,
-      consent: false as true,
-      website: "",
-    });
+    resetForm();
     dispatch({ type: "reset" });
   }
   if (state.status === "success" && state.result) return <BookingSuccess result={state.result} onReset={resetWizard} />;
@@ -92,15 +77,19 @@ function BookingForm({ initialValues }: { initialValues?: BookingInitialValues }
           <div aria-hidden="true" className="sr-only">
             <input tabIndex={-1} autoComplete="off" {...methods.register("website")} />
           </div>
-          <div className="border-b border-border px-5 py-5 sm:px-8">
-            <BookingStepper current={state.currentStep} completed={state.completed} />
+          <div className={`border-b border-border py-5 sm:py-6 ${bookingZonePadding}`}>
+            <BookingStepper
+              current={state.currentStep}
+              completed={state.completed}
+              onStepClick={(step) => dispatch({ type: "go", step })}
+            />
           </div>
           <BookingFormAlert
             message={state.status === "error" ? state.message : undefined}
             errorKind={state.errorKind}
             onRetry={() => void submit()}
           />
-          <div className="grid gap-y-6 px-5 py-6 sm:px-8 sm:py-8">
+          <div className={`grid gap-y-6 py-6 sm:py-8 lg:py-10 ${bookingZonePadding}`}>
             <BookingStepContent
               step={state.currentStep}
               values={values as BookingFormValues}

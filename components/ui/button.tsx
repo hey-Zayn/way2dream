@@ -11,9 +11,9 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-primary text-primary-foreground shadow-cta hover:bg-primary-hover",
-        secondary: "border border-border bg-white text-heading hover:bg-surface-soft",
+        secondary: "border border-border bg-card text-heading hover:bg-surface-soft",
         outline: "border border-primary text-primary hover:bg-primary hover:text-primary-foreground",
-        inverse: "bg-white text-heading hover:bg-surface-soft", // on the dark/brand band
+        inverse: "bg-card text-heading hover:bg-surface-soft", // on the dark/brand band
         ghost: "text-primary hover:bg-surface-soft",
         link: "text-primary underline-offset-4 hover:underline",
       },

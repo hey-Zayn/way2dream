@@ -28,3 +28,5 @@
 - 2026-11-29: Booking identity fields use AES-256-GCM format `v1:<iv>:<tag>:<ciphertext>` with a per-call 12-byte IV and an environment-only 32-byte key.
 - 2026-11-29: Booking emails run after the response and update delivery timestamps independently; failed delivery is logged only by reference and error name, with retry via BullMQ later.
 - 2026-11-29: Booking income is stored as configured ranges, appointment times use Asia/Karachi fixed UTC+05:00, and pricing/destination option names are shared in booking config without changing landing visuals.
+- 2026-11-29: Added the shadcn Command wrapper and its `cmdk` dependency for the booking country combobox; this keeps search keyboard-accessible through the approved library instead of custom dropdown behavior.
+- 2026-11-30: Added `sonner` through the shadcn toast wrapper for booking submission feedback; it provides accessible success/error notifications without custom toast state or a new backend dependency.
