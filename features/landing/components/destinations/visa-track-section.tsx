@@ -1,52 +1,61 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Briefcase, GraduationCap, Plane } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Highlight, SectionHeader } from "@/components/ui/section-header";
-import { SectionReveal } from "@/components/layout/(Home)/SectionReveal";
 import { getCountryName, getDestination } from "@/features/landing/data/destinations";
 import type { VisaTrackSectionProps } from "@/features/landing/types";
+import { DestinationCard } from "./destination-card";
 import { DestinationSlider } from "./destination-slider";
+import { SectionBackdrop } from "./section-backdrop";
 
-export function VisaTrackSection({ track, reverse = false }: VisaTrackSectionProps) {
+const trackIcons = { study: GraduationCap, work: Briefcase, tour: Plane };
+
+export function VisaTrackSection({ track }: VisaTrackSectionProps) {
   const headingId = `${track.id}-visa-heading`;
+  const TrackIcon = trackIcons[track.id];
   return (
-    <Section id={`${track.id}-visa`} tone={track.id === "work" ? "default" : "soft"} aria-labelledby={headingId}>
-      <div
-        className={`grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-16 ${reverse ? "lg:[&>div:first-child]:order-2" : ""}`}
-      >
-        <SectionReveal>
-          <SectionHeader
-            align="start"
-            eyebrow={track.eyebrow}
-            title={
-              <>
-                {track.heading.before} <Highlight>{track.heading.highlight}</Highlight>
-                {track.heading.after}
-              </>
-            }
-            description={track.description}
-            id={headingId}
-            className="mx-0"
-          />
-          {/* TODO(client): review copy */}
-          <Button asChild variant="link" size="md" className="mt-7 px-0">
-            <Link href="#countries">
-              Explore all countries <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
-            </Link>
-          </Button>
-        </SectionReveal>
-        <SectionReveal>
-          <DestinationSlider
-            label={`${track.eyebrow} destinations`}
-            visaType={track.visaType}
-            destinations={track.destinations.map(({ slug, blurb }) => ({
-              country: getDestination(slug),
-              name: getCountryName(slug),
-              blurb,
-            }))}
-          />
-        </SectionReveal>
+    <Section
+      id={`${track.id}-visa`}
+      tone={track.id === "work" ? "default" : "soft"}
+      className="relative overflow-x-clip"
+      aria-labelledby={headingId}
+    >
+      <SectionBackdrop variant={track.id} />
+      <div className="relative">
+        <DestinationSlider
+          trackName={track.id === "tour" ? "Tour" : track.id.charAt(0).toUpperCase() + track.id.slice(1)}
+          visaType={track.visaType}
+          description={track.description}
+          heading={
+            <>
+              <p className="inline-flex items-center gap-2 rounded-pill bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                <TrackIcon aria-hidden="true" className="size-4" />
+                {track.eyebrow}
+              </p>
+              <SectionHeader
+                align="start"
+                id={headingId}
+                className="mx-0"
+                title={
+                  <>
+                    {track.heading.before} <Highlight>{track.heading.highlight}</Highlight>
+                    {track.heading.after}
+                  </>
+                }
+              />
+            </>
+          }
+          slides={track.destinations.map(({ slug, blurb }) => ({
+            key: slug,
+            content: (
+              <DestinationCard
+                country={getDestination(slug)}
+                name={getCountryName(slug)}
+                blurb={blurb}
+                visaType={track.visaType}
+              />
+            ),
+          }))}
+        />
       </div>
     </Section>
   );

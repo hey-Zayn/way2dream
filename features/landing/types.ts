@@ -25,13 +25,20 @@ export type VisaTrack = {
 export type DestinationCardProps = {
   country: Destination;
   name: string;
-  blurb?: string;
+  blurb: string;
   visaType: VisaType;
 };
 export type CountryFlagProps = { code: string };
 export type DestinationSliderProps = {
-  destinations: Array<{ country: Destination; name: string; blurb: string }>;
+  slides: Array<{ key: string; content: ReactNode }>;
+  heading: ReactNode;
+  description: string;
+  trackName: string;
   visaType: VisaType;
-  label: string;
 };
-export type VisaTrackSectionProps = { track: VisaTrack; reverse?: boolean };
+export type VisaTrackSectionProps = { track: VisaTrack };
+import type { ReactNode } from "react";
+
+export type BackdropVariant = "study" | "work" | "tour";
+export type SectionBackdropProps = { variant: BackdropVariant };
+export type TrustStripProps = { visaType: VisaType };

@@ -34,3 +34,4 @@
 - 2026-12-05: Destination sliders use the shadcn Carousel wrapper backed by Embla; no autoplay or custom drag logic is used.
 - 2026-12-05: Destination cards use explicit `country-flag-icons` imports for the eight supported landing countries; typed `visaTracks` keep copy and booking visa types together.
 - 2026-12-05: The 8-card popular-countries grid was rejected; the existing VisaCategories section stays unchanged. Only the three visa-track sliders were added.
+- 2026-12-05: Visa tracks use a heading row on top, a full-bleed Embla slider and image-led cards; no photo backgrounds.

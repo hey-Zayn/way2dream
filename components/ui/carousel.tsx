@@ -6,17 +6,24 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type CarouselApi = UseEmblaCarouselType[1];
+export type CarouselApi = UseEmblaCarouselType[1];
 type CarouselProps = React.ComponentProps<"div"> & {
   opts?: Parameters<typeof useEmblaCarousel>[0];
   setApi?: (api: CarouselApi) => void;
+  viewportClassName?: string;
 };
-const CarouselContext = React.createContext<{ api: CarouselApi; orientation: "horizontal" | "vertical" }>({
+const CarouselContext = React.createContext<{
+  api: CarouselApi;
+  orientation: "horizontal" | "vertical";
+  viewportRef: (node: HTMLDivElement | null) => void;
+  viewportClassName?: string;
+}>({
   api: undefined,
   orientation: "horizontal",
+  viewportRef: () => undefined,
 });
 
-export function Carousel({ opts, setApi, className, children, ...props }: CarouselProps) {
+export function Carousel({ opts, setApi, viewportClassName, className, children, ...props }: CarouselProps) {
   const [viewportRef, api] = useEmblaCarousel(opts);
   React.useEffect(() => {
     if (api) setApi?.(api);
@@ -32,7 +39,7 @@ export function Carousel({ opts, setApi, className, children, ...props }: Carous
     }
   };
   return (
-    <CarouselContext.Provider value={{ api, orientation: "horizontal" }}>
+    <CarouselContext.Provider value={{ api, orientation: "horizontal", viewportRef, viewportClassName }}>
       <div
         role="region"
         aria-roledescription="carousel"
@@ -44,16 +51,19 @@ export function Carousel({ opts, setApi, className, children, ...props }: Carous
         )}
         {...props}
       >
-        <div ref={viewportRef} className="overflow-hidden">
-          {children}
-        </div>
+        {children}
       </div>
     </CarouselContext.Provider>
   );
 }
 
 export function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex", className)} {...props} />;
+  const { viewportRef, viewportClassName } = React.useContext(CarouselContext);
+  return (
+    <div ref={viewportRef} className={cn("overflow-hidden", viewportClassName)}>
+      <div className={cn("flex", className)} {...props} />
+    </div>
+  );
 }
 export function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   return (
