@@ -1,0 +1,37 @@
+export type DestinationSlug =
+  | "united-kingdom"
+  | "united-states"
+  | "canada"
+  | "australia"
+  | "germany"
+  | "united-arab-emirates"
+  | "japan"
+  | "malaysia";
+export type VisaType = "Student Visa" | "Work Permit" | "Tourist / Visit Visa";
+export type Destination = {
+  slug: DestinationSlug;
+  image: string;
+  flagCode: string;
+  tagline: string;
+};
+export type VisaTrack = {
+  id: "study" | "work" | "tour";
+  eyebrow: string;
+  heading: { before: string; highlight: string; after?: string };
+  description: string;
+  visaType: VisaType;
+  destinations: Array<{ slug: DestinationSlug; blurb: string }>;
+};
+export type DestinationCardProps = {
+  country: Destination;
+  name: string;
+  blurb?: string;
+  visaType: VisaType;
+};
+export type CountryFlagProps = { code: string };
+export type DestinationSliderProps = {
+  destinations: Array<{ country: Destination; name: string; blurb: string }>;
+  visaType: VisaType;
+  label: string;
+};
+export type VisaTrackSectionProps = { track: VisaTrack; reverse?: boolean };

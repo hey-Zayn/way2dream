@@ -31,3 +31,6 @@
 - 2026-11-29: Added the shadcn Command wrapper and its `cmdk` dependency for the booking country combobox; this keeps search keyboard-accessible through the approved library instead of custom dropdown behavior.
 - 2026-12-01: Booking browser HTTP uses Axios through a feature API wrapper; committed tests are removed and verification is one-time in ignored `.tmp-tests/`.
 - 2026-12-01: Booking sends admin-only email after persistence, and public POST origin validation compares the Origin host with the forwarded/request host.
+- 2026-12-05: Destination sliders use the shadcn Carousel wrapper backed by Embla; no autoplay or custom drag logic is used.
+- 2026-12-05: Destination cards use explicit `country-flag-icons` imports for the eight supported landing countries; typed `visaTracks` keep copy and booking visa types together.
+- 2026-12-05: The 8-card popular-countries grid was rejected; the existing VisaCategories section stays unchanged. Only the three visa-track sliders were added.

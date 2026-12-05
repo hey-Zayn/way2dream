@@ -9,4 +9,5 @@
 - Reusable form fields expose label, hint, error, and aria wiring through `features/booking/components/form-field.tsx`; shared shadcn primitives remain wrapped at the feature boundary.
 - Booking pages that receive `searchParams` under `cacheComponents` keep the page shell static and await the promise only inside a Suspense-wrapped async child with a dimension-matched skeleton.
 - Booking choice groups use the shared radio-based `ChoiceCards`/`FormFieldset` pattern; form controls receive ARIA ids and descriptions through the FormField render-prop.
+- Landing destination content uses a typed `visaTracks` model with a stable country slug, visa type, short copy, and destination list so sliders and booking hrefs share one source.
 - Booking UI dates use local `date-fns` formatting via `toDateKey` and `formatDateLong`; never derive displayed or submitted calendar keys with UTC `toISOString`.

@@ -9,7 +9,7 @@ import { StatsBar } from "@/components/layout/(Home)/StatsBar";
 import { VisaCategories } from "@/components/layout/(Home)/VisaCategories";
 import { PricingSection } from "@/components/layout/(Home)/PricingSection";
 import { TestimonialsSection } from "@/components/layout/(Home)/ProofSections";
-import { CountriesSection } from "@/features/landing";
+import { CountriesSection, VisaTrackSections } from "@/features/landing";
 
 export const metadata: Metadata = {
   title: "Way2Dream | Clearer visa guidance",
@@ -36,6 +36,7 @@ export default function Home() {
       <AboutSection />
       <StatsBar />
       <VisaCategories />
+      <VisaTrackSections />
       <ServicesSection />
       <CountriesSection />
       <WhyChooseUsSection />

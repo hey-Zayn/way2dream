@@ -101,6 +101,8 @@
   --text-h1--line-height: 1.1;
   --text-h2: clamp(2rem, 4vw, 3.25rem);
   --text-h2--line-height: 1.08;
+  --text-h2-compact: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-h2-compact--line-height: 1.15;
   --text-h3: clamp(1.5rem, 2.5vw, 2rem);
   --text-h3--line-height: 1.15;
 }
