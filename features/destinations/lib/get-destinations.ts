@@ -1,6 +1,8 @@
 import { destinations } from "@/.velite";
 import { COUNTRIES } from "@/features/landing/data/countries";
-import type { Destination, DestinationStatus } from "../types";
+import { destinationVisaTypes, type Destination, type DestinationStatus, type DestinationVisaType } from "../types";
+
+const allowedVisaTypes = new Set<string>(destinationVisaTypes);
 
 type ContentDestination = (typeof destinations)[number];
 const contentBySlug = new Map(destinations.map((destination) => [destination.slug, destination]));
@@ -8,6 +10,9 @@ const contentBySlug = new Map(destinations.map((destination) => [destination.slu
 function normalize(country: (typeof COUNTRIES)[number], content?: ContentDestination): Destination {
   const published = content?.status === "published" ? content : undefined;
   const status: DestinationStatus = published ? "published" : "stub";
+  const filtered = (content?.visaTypes ?? []).filter((type): type is DestinationVisaType => allowedVisaTypes.has(type));
+  const visaTypes: DestinationVisaType[] =
+    filtered.length === destinationVisaTypes.length ? filtered : [...destinationVisaTypes];
   return {
     slug: country.slug,
     name: country.name,
@@ -19,9 +24,9 @@ function normalize(country: (typeof COUNTRIES)[number], content?: ContentDestina
     summary: published?.summary,
     heroImage: content?.heroImage,
     heroImageAlt: content?.heroImageAlt,
-    visaTypes: content?.visaTypes ?? [],
+    visaTypes,
     seo: published?.seo,
-    requirements: published?.requirements,
+    requirements: published?.requirements?.filter((item) => allowedVisaTypes.has(item.visaType)),
     process: published?.process,
     documents: published?.documents,
     faqs: published?.faqs,

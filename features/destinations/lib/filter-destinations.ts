@@ -1,13 +1,15 @@
-import type { Destination, DestinationRegion, DestinationVisaType } from "../types";
+import { destinationVisaLabels, type Destination, type DestinationRegion, type DestinationVisaType } from "../types";
 
 export type DestinationFilters = { query?: string; region?: DestinationRegion; visaType?: DestinationVisaType };
 
 export function filterDestinations(destinations: Destination[], filters: DestinationFilters): Destination[] {
-  const query = filters.query?.trim().toLowerCase();
+  const words = filters.query?.trim().toLowerCase().split(/\s+/).filter(Boolean) ?? [];
   return destinations.filter((destination) => {
+    const searchable = `${destination.name} ${destination.region} ${destination.visaTypes
+      .map((type) => `${type} ${destinationVisaLabels[type]}`)
+      .join(" ")}`.toLowerCase();
     const matchesQuery =
-      !query ||
-      `${destination.name} ${destination.region} ${destination.visaTypes.join(" ")}`.toLowerCase().includes(query);
+      words.length === 0 || words.every((word) => searchable.includes(word));
     const matchesRegion = !filters.region || destination.region === filters.region;
     const matchesVisa = !filters.visaType || destination.visaTypes.includes(filters.visaType);
     return matchesQuery && matchesRegion && matchesVisa;

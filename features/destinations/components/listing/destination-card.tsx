@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { memo } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { destinationHref } from "../../lib/destination-href";
 import type { DestinationCardProps } from "../../types";
 
-export function DestinationCard({ destination }: DestinationCardProps) {
+export const DestinationCard = memo(function DestinationCard({ destination }: DestinationCardProps) {
   const isStub = destination.status === "stub";
   return (
-    <Card className="group h-full gap-0 p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-float has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2">
+    <Card className="group h-full gap-0 p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-float motion-reduce:transition-none motion-reduce:hover:translate-y-0 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2">
       <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface-soft">
         {destination.heroImage ? (
           <Image
@@ -16,7 +17,7 @@ export function DestinationCard({ destination }: DestinationCardProps) {
             alt={destination.heroImageAlt ?? ""}
             fill
             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100 group-hover:scale-105"
           />
         ) : (
           <div
@@ -53,4 +54,4 @@ export function DestinationCard({ destination }: DestinationCardProps) {
       </div>
     </Card>
   );
-}
+});

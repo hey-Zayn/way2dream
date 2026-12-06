@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 
-const subjects = ["Tourist visa", "Student visa", "Work permit", "Refusal help", "Other"] as const;
+const subjects = ["Visit visa", "Business visa", "Family visa", "Interview preparation", "Other"] as const;
 
 export function ContactSubjectChips({ value, setField }: { value: string; setField: (field: "subject", value: string) => void }) {
   return (

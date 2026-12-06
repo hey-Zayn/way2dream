@@ -7,7 +7,7 @@ export type DestinationSlug =
   | "united-arab-emirates"
   | "japan"
   | "malaysia";
-export type VisaType = "Student Visa" | "Work Permit" | "Tourist / Visit Visa";
+export type VisaType = "Visit Visa" | "Business Visa" | "Family Visa";
 export type Destination = {
   slug: DestinationSlug;
   image: string;
@@ -15,7 +15,7 @@ export type Destination = {
   tagline: string;
 };
 export type VisaTrack = {
-  id: "study" | "work" | "tour";
+  id: "visit" | "business" | "family";
   eyebrow: string;
   heading: { before: string; highlight: string; after?: string };
   description: string;
@@ -39,6 +39,6 @@ export type DestinationSliderProps = {
 export type VisaTrackSectionProps = { track: VisaTrack };
 import type { ReactNode } from "react";
 
-export type BackdropVariant = "study" | "work" | "tour";
+export type BackdropVariant = "visit" | "business" | "family";
 export type SectionBackdropProps = { variant: BackdropVariant };
 export type TrustStripProps = { visaType: VisaType };

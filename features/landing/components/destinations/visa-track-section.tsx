@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap, Plane } from "lucide-react";
+import { Briefcase, Plane, Users } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Highlight, SectionHeader } from "@/components/ui/section-header";
 import { getCountryName, getDestination } from "@/features/landing/data/destinations";
@@ -6,7 +6,7 @@ import type { VisaTrackSectionProps } from "@/features/landing/types";
 import { DestinationCard } from "./destination-card";
 import { DestinationSlider } from "./destination-slider";
 
-const trackIcons = { study: GraduationCap, work: Briefcase, tour: Plane };
+const trackIcons = { visit: Plane, business: Briefcase, family: Users };
 
 export function VisaTrackSection({ track }: VisaTrackSectionProps) {
   const headingId = `${track.id}-visa-heading`;
@@ -15,14 +15,14 @@ export function VisaTrackSection({ track }: VisaTrackSectionProps) {
   return (
     <Section
       id={`${track.id}-visa`}
-      tone={track.id === "work" ? "default" : "soft"}
+      tone={track.id === "business" ? "default" : "soft"}
       className="relative overflow-x-clip"
       aria-labelledby={headingId}
     >
       {/* <SectionBackdrop variant={track.id} /> */}
       <div className="relative">
         <DestinationSlider
-          trackName={track.id === "tour" ? "Tour" : track.id.charAt(0).toUpperCase() + track.id.slice(1)}
+          trackName={track.id.charAt(0).toUpperCase() + track.id.slice(1)}
           visaType={track.visaType}
           description={track.description}
           heading={

@@ -6,9 +6,9 @@ import type { DestinationCardProps } from "@/features/landing/types";
 import { CountryFlag } from "./country-flag";
 
 const visaLabels = {
-  "Student Visa": "Student visa",
-  "Work Permit": "Work visa",
-  "Tourist / Visit Visa": "Visit visa",
+  "Visit Visa": "Visit visa",
+  "Business Visa": "Business visa",
+  "Family Visa": "Family visa",
 } as const;
 
 export function DestinationCard({ country, name, blurb, visaType }: DestinationCardProps) {

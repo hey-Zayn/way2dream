@@ -7,10 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FileText,
-  GraduationCap,
-  Plane,
-  RefreshCw,
-  User,
+  MessageSquare,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,7 +37,7 @@ const lightCircle = "bg-primary text-primary-foreground group-hover:bg-backgroun
 
 const themes: Record<ServiceIconName, Theme> = {
   // Soft blue gradient
-  profile: {
+  assessment: {
     card: "border border-border/70 bg-gradient-to-br from-primary/15 via-primary/[0.07] to-surface-soft",
     title: "text-heading",
     body: "text-body",
@@ -70,45 +67,23 @@ const themes: Record<ServiceIconName, Theme> = {
     art: ApplicationArt,
   },
   // Deep navy
-  refusal: {
+  interview: {
     card: "border border-transparent bg-navy-900",
     title: "text-white",
     body: "text-white/70",
     pill: "bg-white/10 text-white ring-1 ring-white/15 group-hover:bg-primary group-hover:ring-primary",
     circle: "bg-primary text-primary-foreground group-hover:bg-white group-hover:text-primary",
     focus: "has-[a:focus-visible]:ring-white",
-    art: RefusalArt,
-  },
-  // White fading into soft blue
-  student: {
-    card: "border border-border/70 bg-gradient-to-b from-background via-background to-primary/15",
-    title: "text-heading",
-    body: "text-body",
-    pill: lightPill,
-    circle: lightCircle,
-    focus: "has-[a:focus-visible]:ring-primary",
-    art: StudentArt,
-  },
-  // Flat blue tint
-  family: {
-    card: "border border-border/70 bg-primary/10",
-    title: "text-heading",
-    body: "text-body",
-    pill: lightPill,
-    circle: lightCircle,
-    focus: "has-[a:focus-visible]:ring-primary",
-    art: FamilyArt,
+    art: InterviewArt,
   },
 };
 
 /** Small floating label shown on top of a card's photo */
 const badges: Record<ServiceIconName, string> = {
-  profile: "Profile reviewed",
-  documents: "Documents organised",
-  application: "Application on track",
-  refusal: "Gap review done",
-  student: "Study plan ready",
-  family: "Family visit",
+  assessment: "Profile reviewed",
+  documents: "File prepared",
+  application: "Appointment booked",
+  interview: "Interview ready",
 };
 
 type ServicesMotionProps = {
@@ -511,101 +486,36 @@ function ApplicationArt() {
   );
 }
 
-/** 4 · Refusal recovery — from refusal to next application (navy) */
-function RefusalArt() {
+/** 4 · Interview preparations — mock Q&A readiness (navy) */
+function InterviewArt() {
   return (
     <>
-      <RefreshCw
+      <MessageSquare
         strokeWidth={1}
-        className="absolute -end-8 -top-6 size-44 text-white/[0.06] transition-transform duration-700 ease-out group-hover:rotate-180 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+        className="absolute -end-8 -top-6 size-44 text-white/[0.06] transition-transform duration-700 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
       />
       <div className="absolute inset-x-6 top-2 rounded-t-2xl bg-white/[0.07] p-5 ring-1 ring-white/10 transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-medium text-white/60">Previous application</span>
-          <span className="rounded-full bg-red-500/20 px-2.5 py-1 font-semibold text-red-300">Refused</span>
+          <span className="font-medium text-white/60">Mock session</span>
+          <span className="rounded-full bg-primary/25 px-2.5 py-1 font-semibold text-white">Completed</span>
         </div>
 
         <div className="my-4 h-px bg-white/10" />
 
         <div className="flex items-center justify-between text-xs">
-          <span className="font-medium text-white/60">Gap review</span>
-          <span className="font-semibold text-white">75%</span>
+          <span className="font-medium text-white/60">Confidence score</span>
+          <span className="font-semibold text-white">92%</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full w-3/4 rounded-full bg-primary" />
+          <div className="h-full w-11/12 rounded-full bg-primary" />
         </div>
 
         <div className="my-4 h-px bg-white/10" />
 
         <div className="flex items-center justify-between text-xs">
-          <span className="font-medium text-white/60">Next application</span>
-          <span className="rounded-full bg-primary px-2.5 py-1 font-semibold text-primary-foreground">Planning</span>
+          <span className="font-medium text-white/60">Embassy interview</span>
+          <span className="rounded-full bg-primary px-2.5 py-1 font-semibold text-primary-foreground">Ready</span>
         </div>
-      </div>
-    </>
-  );
-}
-
-/** 5 · Student visa — cap badge + readiness chips */
-function StudentArt() {
-  const chip =
-    "absolute flex items-center gap-2 rounded-full bg-background py-1.5 pe-3.5 ps-1.5 text-xs font-semibold text-heading shadow-sm ring-1 ring-border/70 transition-transform duration-500 ease-out motion-reduce:transition-none";
-
-  return (
-    <>
-      <div className="absolute start-1/2 top-4 flex size-24 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/25 transition-transform duration-500 ease-out group-hover:-translate-y-1 rtl:translate-x-1/2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-        <GraduationCap className="size-11" strokeWidth={1.5} />
-      </div>
-      <div className={`${chip} end-6 top-8 group-hover:-translate-x-1.5`}>
-        <span className={`${tick} size-5`}>
-          <Check className="size-3" strokeWidth={3} />
-        </span>
-        Offer letter
-      </div>
-      <div className={`${chip} start-6 top-[8.5rem] group-hover:translate-x-1.5`}>
-        <span className={`${tick} size-5`}>
-          <Check className="size-3" strokeWidth={3} />
-        </span>
-        Proof of funds
-      </div>
-      <div className={`${chip} end-10 top-[10.5rem] group-hover:-translate-x-1.5`}>
-        <span className="size-5 rounded-full border border-border bg-background" />
-        Interview prep
-      </div>
-    </>
-  );
-}
-
-/** 6 · Family & visit visas — people + trip */
-function FamilyArt() {
-  const people = ["bg-primary", "bg-navy-900", "bg-sky-400", "bg-primary-hover"];
-
-  return (
-    <>
-      <div className="absolute inset-x-0 top-5 flex justify-center -space-x-3 transition-transform duration-500 ease-out group-hover:-translate-y-1 rtl:space-x-reverse motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-        {people.map((color) => (
-          <span
-            key={color}
-            className={`flex size-16 items-center justify-center rounded-full text-white ring-4 ring-background ${color}`}
-          >
-            <User className="size-7" strokeWidth={1.8} />
-          </span>
-        ))}
-      </div>
-
-      <div className="absolute inset-x-0 top-[7.5rem] flex justify-center">
-        <div className="flex items-center gap-3 rounded-full bg-background py-2 pe-5 ps-2 shadow-md ring-1 ring-border/70">
-          <span className={`${tick} size-9`}>
-            <Plane className="size-4 transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 rtl:-scale-x-100 motion-reduce:transition-none" />
-          </span>
-          <span className="text-sm font-semibold text-heading">Family visit</span>
-        </div>
-      </div>
-
-      <div className="absolute inset-x-0 top-[11rem] flex justify-center">
-        <span className="rounded-full bg-background/70 px-3.5 py-1.5 text-xs font-medium text-body ring-1 ring-border/60">
-          Documents ready
-        </span>
       </div>
     </>
   );

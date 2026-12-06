@@ -13,13 +13,17 @@ export const siteConfig: {
   name: "Way2Dream",
   phone: "+92 300 1234567",
   phoneHref: "tel:+923001234567",
-  email: "hello@way2dream.com",
-  whatsappNumber: "923001234567",
+  email: "info@waytodreams.co.uk",
+  whatsappNumber: "03111130129",
   whatsappMessage: "Hello Way2Dream, I would like help with my visa plans.",
   hours: "Monday to Saturday",
   offices: [],
 } as const;
 
 export function getWhatsAppHref(message = siteConfig.whatsappMessage) {
-  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const internationalNumber = siteConfig.whatsappNumber.startsWith("0")
+    ? `92${siteConfig.whatsappNumber.slice(1)}`
+    : siteConfig.whatsappNumber;
+
+  return `https://wa.me/${internationalNumber}?text=${encodeURIComponent(message)}`;
 }

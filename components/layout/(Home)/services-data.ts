@@ -1,10 +1,4 @@
-export type ServiceIconName =
-  | "profile"
-  | "documents"
-  | "application"
-  | "refusal"
-  | "student"
-  | "family";
+export type ServiceIconName = "assessment" | "application" | "documents" | "interview";
 
 export type VisaService = {
   id: string;
@@ -17,39 +11,27 @@ export type VisaService = {
 
 export const visaServices: VisaService[] = [
   {
-    id: "profile-assessment",
-    icon: "profile",
-    title: "Profile assessment",
-    description: "Understand your travel goals, strengths, and preparation priorities before you apply.",
+    id: "profile-document-assessment",
+    icon: "assessment",
+    title: "Profile & Document Assessment",
+    description: "Evaluate your travel profile, financial history, and key documents before you apply.",
   },
   {
-    id: "document-preparation",
-    icon: "documents",
-    title: "Document preparation",
-    description: "Build a clear, organized document set that supports the story your application needs to tell.",
-  },
-  {
-    id: "application-support",
+    id: "application-appointment-handling",
     icon: "application",
-    title: "Application support",
-    description: "Get practical guidance through forms, supporting statements, appointments, and submission steps.",
+    title: "Application & Appointment Handling",
+    description: "End-to-end handling of visa forms, embassy appointment slots, and submission timelines.",
   },
   {
-    id: "refusal-recovery",
-    icon: "refusal",
-    title: "Refusal recovery",
-    description: "Review what went wrong, identify the gaps, and plan a more informed next application.",
+    id: "supporting-file-preparation",
+    icon: "documents",
+    title: "Supporting File Preparation",
+    description: "Organize a clear, embassy-ready supporting file with cover letters, itineraries, and proof of ties.",
   },
   {
-    id: "student-guidance",
-    icon: "student",
-    title: "Student visa guidance",
-    description: "Prepare for your study journey with guidance on documents, purpose, and application readiness.",
-  },
-  {
-    id: "family-visit-guidance",
-    icon: "family",
-    title: "Family & visit visas",
-    description: "Prepare a thoughtful visit application for family time, short trips, and meaningful reunions.",
+    id: "interview-preparations",
+    icon: "interview",
+    title: "Interview Preparations",
+    description: "Targeted 1-on-1 mock sessions to help you answer embassy questions clearly and confidently.",
   },
 ];

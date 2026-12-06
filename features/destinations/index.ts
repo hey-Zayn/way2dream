@@ -1,10 +1,9 @@
 export { bookingHref, destinationHref } from "./lib/destination-href";
 export { filterDestinations } from "./lib/filter-destinations";
+export { DestinationsExplorer } from "./components/listing/destinations-explorer";
 export { getDestination, getRelated, listDestinations, listStubs } from "./lib/get-destinations";
 export type { Destination, DestinationRegion, DestinationStatus, DestinationVisaType } from "./types";
-export { DestinationFilters } from "./components/listing/destination-filters";
 export { DestinationsHero } from "./components/listing/destinations-hero";
-export { DestinationsSkeleton } from "./components/listing/destinations-skeleton";
 export { DestinationPage } from "./components/detail/destination-page";
 export { DestinationStub } from "./components/detail/destination-stub";
 export { DestinationRouteContent } from "./components/detail/destination-route-content";

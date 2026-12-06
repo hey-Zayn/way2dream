@@ -1,7 +1,7 @@
 import { COUNTRIES } from "./features/landing/data/countries";
 import { defineConfig, s } from "velite";
 
-const visaType = s.enum(["study", "work", "visit", "business", "family"]);
+const visaType = s.enum(["visit", "business", "family"]);
 const requirement = s.object({
   visaType,
   intro: s.string().optional(),

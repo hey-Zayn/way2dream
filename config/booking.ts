@@ -23,11 +23,9 @@ export const planNames = {
 } as const;
 export const incomeRanges = ["UNDER_50K", "50K_100K", "100K_250K", "250K_500K", "OVER_500K"] as const;
 export const visaTypes = [
-  "Tourist / Visit Visa",
-  "Student Visa",
-  "Work Permit",
+  "Visit Visa",
   "Business Visa",
-  "Family Sponsorship",
+  "Family Visa",
 ] as const;
 export const visaFinderCountries = [
   "United Kingdom",

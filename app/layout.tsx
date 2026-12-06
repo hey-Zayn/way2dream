@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/layout/(Others)/Navbar/Navbar";
 import { Footer } from "@/components/layout/(Others)/Footer";
+import { FloatingWhatsAppButton } from "@/components/layout/floating-whatsapp-button";
 import { env } from "@/lib/env";
 
 export const metadata: Metadata = {
@@ -19,10 +20,11 @@ type RootLayoutProps = Readonly<{
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" className={cn("h-full", "antialiased")}>
-      <body className="min-h-full flex flex-col">
+      <body suppressHydrationWarning className="min-h-full flex flex-col">
         <Navbar />
         {children}
         <Footer />
+        <FloatingWhatsAppButton />
       </body>
     </html>
   );

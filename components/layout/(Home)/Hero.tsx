@@ -17,6 +17,7 @@ import {
   Users,
 } from "lucide-react";
 import { visaFinderCountries as countries, visaTypes } from "@/config/booking";
+import { getWhatsAppHref } from "@/config/site";
 
 const heroContainerVariants: Variants = {
   hidden: {},
@@ -122,7 +123,7 @@ export function Hero() {
             </Link>
 
             <a
-              href="https://wa.me/923001234567"
+              href={getWhatsAppHref()}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-2 py-2 text-sm font-semibold text-heading transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-base"

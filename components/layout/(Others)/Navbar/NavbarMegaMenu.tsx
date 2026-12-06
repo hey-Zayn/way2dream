@@ -7,10 +7,8 @@ import {
   ArrowUpRight,
   ClipboardCheck,
   FileCheck2,
-  GraduationCap,
-  RotateCcw,
+  MessageSquare,
   UserCheck,
-  Users,
 } from "lucide-react";
 import { visaServices, type ServiceIconName } from "@/components/layout/(Home)/services-data";
 import { VISA_DESTINATIONS } from "@/components/layout/(Home)/visa-categories-data";
@@ -30,12 +28,10 @@ const destinationFlagCodes: Record<string, string> = {
 };
 
 const serviceIcons: Record<ServiceIconName, typeof UserCheck> = {
-  profile: UserCheck,
-  documents: FileCheck2,
+  assessment: UserCheck,
   application: ClipboardCheck,
-  refusal: RotateCcw,
-  student: GraduationCap,
-  family: Users,
+  documents: FileCheck2,
+  interview: MessageSquare,
 };
 
 export function NavbarMegaMenu({

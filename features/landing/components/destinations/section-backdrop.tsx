@@ -7,7 +7,7 @@ const glow = "pointer-events-none absolute rounded-full bg-primary/10 blur-3xl";
 
 /** Purely decorative — each track gets a slightly different backdrop. */
 export function SectionBackdrop({ variant }: SectionBackdropProps) {
-  if (variant === "work") {
+  if (variant === "business") {
     return (
       <>
         <span aria-hidden="true" className={`${glow} inset-y-0 start-0 size-80 -translate-x-1/3`} />
@@ -16,9 +16,9 @@ export function SectionBackdrop({ variant }: SectionBackdropProps) {
     );
   }
 
-  const isStudy = variant === "study";
-  const position = isStudy ? "inset-x-0 top-0 h-56" : "inset-x-0 bottom-0 h-56";
-  const mask = isStudy
+  const isVisit = variant === "visit";
+  const position = isVisit ? "inset-x-0 top-0 h-56" : "inset-x-0 bottom-0 h-56";
+  const mask = isVisit
     ? "[mask-image:linear-gradient(to_bottom,black,transparent)]"
     : "[mask-image:linear-gradient(to_top,black,transparent)]";
 
@@ -30,7 +30,7 @@ export function SectionBackdrop({ variant }: SectionBackdropProps) {
       />
       <span
         aria-hidden="true"
-        className={`${glow} size-72 ${isStudy ? "-top-24 end-0 translate-x-1/4" : "-bottom-24 start-0 -translate-x-1/4"
+        className={`${glow} size-72 ${isVisit ? "-top-24 end-0 translate-x-1/4" : "-bottom-24 start-0 -translate-x-1/4"
           }`}
       />
     </>
