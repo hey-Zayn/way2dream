@@ -20,6 +20,6 @@ export const siteConfig: {
   offices: [],
 } as const;
 
-export function getWhatsAppHref() {
-  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`;
+export function getWhatsAppHref(message = siteConfig.whatsappMessage) {
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

@@ -10,6 +10,7 @@ import { VisaCategories } from "@/components/layout/(Home)/VisaCategories";
 import { PricingSection } from "@/components/layout/(Home)/PricingSection";
 import { TestimonialsSection } from "@/components/layout/(Home)/ProofSections";
 import { CountriesSection, VisaTrackSections } from "@/features/landing";
+import { PromoPopup } from "@/features/promo";
 
 export const metadata: Metadata = {
   title: "Way2Dream | Clearer visa guidance",
@@ -30,26 +31,29 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <TrustedBy />
-      <AboutSection />
-      <StatsBar />
-      <VisaCategories />
-      <VisaTrackSections />
-      <ServicesSection />
-      <CountriesSection />
-      <WhyChooseUsSection />
-      <HowItWorksSection />
-      <PricingSection />
-      {/* <SuccessStoriesSection /> */}
-      <TestimonialsSection />
-      {/* <EligibilitySection />
+    <>
+      <main>
+        <Hero />
+        <TrustedBy />
+        <AboutSection />
+        <StatsBar />
+        <VisaCategories />
+        <VisaTrackSections />
+        <ServicesSection />
+        <CountriesSection />
+        <WhyChooseUsSection />
+        <HowItWorksSection />
+        <PricingSection />
+        {/* <SuccessStoriesSection /> */}
+        <TestimonialsSection />
+        {/* <EligibilitySection />
     <RefusalRecoverySection /> */}
-      {/* <GuidesSection />
+        {/* <GuidesSection />
     <FaqSection />
     <TeamSection />
     <FinalCtaSection /> */}
-    </main>
+      </main>
+      <PromoPopup />
+    </>
   );
 }

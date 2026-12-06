@@ -9,3 +9,4 @@
 - 2026-11-29: A design-system refactor can preserve behavior by moving stateful map/list rendering behind one client island while keeping the section shell server-rendered.
 - 2026-11-29: Next 16 local Windows builds can fail before application validation when checkout path casing differs and a parent package-lock is discovered; verify the same build in Linux CI before changing application code.
 - 2026-11-30: Wizard step validation drifted from rendered fields, and browser-empty optional inputs failed regex schemas → keep `stepFields` colocated with visible step ownership and explicitly allow empty optional values at the schema boundary.
+- 2026-12-06: Windows Next webpack builds can report mixed-case module paths when the workspace is opened with different casing → run verification from one casing-consistent repository path; do not change application code for the resulting WasmHash failure alone.

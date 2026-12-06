@@ -5,13 +5,13 @@ import { getCountryName, getDestination } from "@/features/landing/data/destinat
 import type { VisaTrackSectionProps } from "@/features/landing/types";
 import { DestinationCard } from "./destination-card";
 import { DestinationSlider } from "./destination-slider";
-import { SectionBackdrop } from "./section-backdrop";
 
 const trackIcons = { study: GraduationCap, work: Briefcase, tour: Plane };
 
 export function VisaTrackSection({ track }: VisaTrackSectionProps) {
   const headingId = `${track.id}-visa-heading`;
   const TrackIcon = trackIcons[track.id];
+
   return (
     <Section
       id={`${track.id}-visa`}
@@ -19,7 +19,7 @@ export function VisaTrackSection({ track }: VisaTrackSectionProps) {
       className="relative overflow-x-clip"
       aria-labelledby={headingId}
     >
-      <SectionBackdrop variant={track.id} />
+      {/* <SectionBackdrop variant={track.id} /> */}
       <div className="relative">
         <DestinationSlider
           trackName={track.id === "tour" ? "Tour" : track.id.charAt(0).toUpperCase() + track.id.slice(1)}
@@ -27,8 +27,14 @@ export function VisaTrackSection({ track }: VisaTrackSectionProps) {
           description={track.description}
           heading={
             <>
-              <p className="inline-flex items-center gap-2 rounded-pill bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                <TrackIcon aria-hidden="true" className="size-4" />
+              {/* Eyebrow: icon badge + label, same pill language as the other sections */}
+              <p className="inline-flex items-center gap-2 rounded-pill border border-primary/20 bg-background py-1 pe-3.5 ps-1 text-xs font-semibold text-primary shadow-xs sm:text-sm">
+                <span
+                  aria-hidden="true"
+                  className="flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                >
+                  <TrackIcon className="size-3.5" />
+                </span>
                 {track.eyebrow}
               </p>
               <SectionHeader

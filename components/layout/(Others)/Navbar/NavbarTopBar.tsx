@@ -7,7 +7,7 @@ export function NavbarTopBar() {
         "inline-flex items-center gap-2 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full";
 
     return (
-        <div className="border-b border-border/70 bg-surface-soft">
+        <div className="border-b border-border/70 bg-white">
             <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-6 px-4 text-xs font-medium text-body sm:px-6 md:px-8">
                 <div className="flex min-w-0 items-center gap-5 lg:gap-7">
                     <span className="inline-flex items-center gap-2">

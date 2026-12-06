@@ -35,3 +35,13 @@
 - 2026-12-05: Destination cards use explicit `country-flag-icons` imports for the eight supported landing countries; typed `visaTracks` keep copy and booking visa types together.
 - 2026-12-05: The 8-card popular-countries grid was rejected; the existing VisaCategories section stays unchanged. Only the three visa-track sliders were added.
 - 2026-12-05: Visa tracks use a heading row on top, a full-bleed Embla slider and image-led cards; no photo backgrounds.
+- 2026-12-06: Destinations Phase 3 uses a Velite-backed server template for published country pages, noindex stubs for the master list remainder, a client-only FAQ accordion, and local typed MDX components; no new dependency was added.
+- 2026-12-06: With Next 16 `cacheComponents`, destination routes use `generateStaticParams` plus an explicit repository `notFound()` guard; `dynamicParams` is incompatible and must remain omitted.
+- 2026-12-06: Phase 4 sitemap uses the validated `NEXT_PUBLIC_SITE_URL`, includes core public routes plus published destinations, and excludes stubs; robots allows public pages while disallowing admin and API paths.
+- 2026-12-06: Phase 5 launch countries are represented by draft MDX identities until client-approved visa types, legal content, imagery, reviewer ownership, and review dates arrive; drafts stay out of the sitemap.
+- 2026-12-06: Phase 6 automated QA passes route/build/indexing checks; responsive, Lighthouse, CTA, Search Console, and client sign-off checks remain manual launch gates.
+- 2026-12-06: Phase 7 remains a decision gate, not an implementation: retain developer-edited MDX unless content changes become roughly weekly and non-technical editors need self-service access.
+- 2026-12-05: Entry promo popup: home only, 6s delay, once per session, data-driven with date window. Uses the existing shadcn/Radix Dialog wrapper; no new runtime dependency.
+- 2026-12-06: Destinations Phase 0 inventory confirms 32 master-list countries, eight suggested launch countries with existing illustrations, and five booking visa-type labels; country content, ownership, image approval, and review cadence remain client gates before the Velite/data-layer spike.
+- 2026-12-06: Destinations Phase 1 uses Velite as the MDX content layer because the plan locks it and its official Next.js integration supports TypeScript config, `s.mdx()`, and guarded webpack builds; generated output remains behind `get-destinations.ts`.
+- 2026-12-06: Destinations Phase 2 uses a static `/visas` server shell with a Suspense-wrapped client filter island; URL state is `q`, `region`, `type`, and `sort`, while all cards read through the Phase 1 repository boundary.

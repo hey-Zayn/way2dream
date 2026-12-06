@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { NavbarCta } from "./NavbarCta";
 import { NavbarLinks } from "./NavbarLinks";
 import { NavbarLogo } from "./NavbarLogo";
+import { NavbarMegaMenu, type MegaMenuKey } from "./NavbarMegaMenu";
 import { NavbarMobileMenu } from "./NavbarMobileMenu";
 import { NavbarTopBar } from "./NavbarTopBar";
 
@@ -15,8 +16,34 @@ const stripe = "[clip-path:polygon(2.5rem_0,3.1rem_0,0.6rem_100%,0_100%)]";
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeMegaMenu, setActiveMegaMenu] = useState<MegaMenuKey | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function clearCloseTimer() {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }
+
+  function openMegaMenu(menu: MegaMenuKey) {
+    clearCloseTimer();
+    setActiveMegaMenu(menu);
+  }
+
+  function scheduleCloseMegaMenu() {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => setActiveMegaMenu(null), 120);
+  }
+
+  function closeMegaMenu() {
+    clearCloseTimer();
+    setActiveMegaMenu(null);
+  }
+
+  useEffect(() => () => clearCloseTimer(), []);
 
   // Collapse the top info bar once the page is scrolled
   useEffect(() => {
@@ -26,20 +53,23 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Escape closes the menu and returns focus to the button
+  // Escape closes the mobile menu or mega menu
   useEffect(() => {
-    if (!isMenuOpen) return;
+    if (!isMenuOpen && !activeMegaMenu) return;
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setIsMenuOpen(false);
-        menuButtonRef.current?.focus();
+        if (activeMegaMenu) setActiveMegaMenu(null);
+        if (isMenuOpen) {
+          setIsMenuOpen(false);
+          menuButtonRef.current?.focus();
+        }
       }
     }
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isMenuOpen]);
+  }, [isMenuOpen, activeMegaMenu]);
 
   return (
     <header className="sticky top-0 z-50 overflow-x-clip bg-background shadow-md shadow-black/5">
@@ -70,7 +100,13 @@ export function Navbar() {
             className={`absolute inset-y-0 start-0 w-16 bg-white/25 ${stripe}`}
           />
 
-          <NavbarLinks className="relative z-10" />
+          <NavbarLinks
+            className="relative z-10"
+            activeMenu={activeMegaMenu}
+            onOpenMenu={openMegaMenu}
+            onScheduleClose={scheduleCloseMegaMenu}
+            onCloseMenu={closeMegaMenu}
+          />
 
           <div className="relative z-10 flex items-center gap-2 sm:gap-3">
             <NavbarCta />
@@ -92,6 +128,13 @@ export function Navbar() {
           </div>
         </div>
       </div>
+
+      <NavbarMegaMenu
+        activeMenu={activeMegaMenu}
+        onMouseEnter={clearCloseTimer}
+        onMouseLeave={scheduleCloseMegaMenu}
+        onClose={closeMegaMenu}
+      />
 
       <NavbarMobileMenu open={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </header>
