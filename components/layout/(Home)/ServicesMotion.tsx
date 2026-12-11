@@ -309,7 +309,7 @@ export function ServicesMotion({ services, header }: ServicesMotionProps) {
                 {/* Footer — same pill + circle arrow as the destination cards.
                     The stretched link makes the whole card clickable. */}
                 <Link
-                  href="/book-appointment"
+                  href={`/services/${service.id}`}
                   draggable={false}
                   className={`mt-5 flex min-h-12 items-center justify-between rounded-full ps-5 pe-1.5 text-sm font-semibold transition-colors duration-300 after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus-visible:outline-none ${theme.pill}`}
                 >

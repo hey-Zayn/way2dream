@@ -46,3 +46,4 @@
 - 2026-12-06: Destinations Phase 1 uses Velite as the MDX content layer because the plan locks it and its official Next.js integration supports TypeScript config, `s.mdx()`, and guarded webpack builds; generated output remains behind `get-destinations.ts`.
 - 2026-12-06: Destinations Phase 2 uses a static `/visas` server shell with a Suspense-wrapped client filter island; URL state is `q`, `region`, `type`, and `sort`, while all cards read through the Phase 1 repository boundary.
 - 2026-12-06: Listing state is a reducer with a URL mirror (`replaceState`), shared debounce hook in `hooks/`, memoized listing components, and `TrustedBy` reused as is.
+- 2026-12-06: Demo video testimonials use the existing testimonial marquee loop, native video controls, and explicit demo labeling until approved client recordings are available.

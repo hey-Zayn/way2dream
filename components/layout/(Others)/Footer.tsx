@@ -22,10 +22,10 @@ const quickLinks = [
 ] as const;
 
 const serviceLinks = [
-  { label: "Profile & Document Assessment", href: "/#services" },
-  { label: "Application & Appointment Handling", href: "/#services" },
-  { label: "Supporting File Preparation", href: "/#services" },
-  { label: "Interview Preparations", href: "/#services" },
+  { label: "Profile & Document Assessment", href: "/services/profile-document-assessment" },
+  { label: "Application & Appointment Handling", href: "/services/application-appointment-handling" },
+  { label: "Supporting File Preparation", href: "/services/supporting-file-preparation" },
+  { label: "Interview Preparations", href: "/services/interview-preparations" },
   { label: "Visit, Business & Family Visas", href: "/visas" },
   { label: "Consultation", href: "/book-appointment" },
 ] as const;

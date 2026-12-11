@@ -148,6 +148,38 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
+export type VideoTestimonial = {
+  id: string;
+  src: string;
+  poster: string;
+  title: string;
+  description: string;
+};
+
+export const videoTestimonials: VideoTestimonial[] = [
+  {
+    id: "demo-video-flower",
+    src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    poster: "/images/hero.webp",
+    title: "Video review card demo one",
+    description: "Demo content showing how an approved client recording will appear here.",
+  },
+  {
+    id: "demo-video-bunny",
+    src: "https://www.w3schools.com/html/mov_bbb.mp4",
+    poster: "/images/hero.webp",
+    title: "Video review card demo two",
+    description: "Demo content showing a second video card in the testimonial loop.",
+  },
+  {
+    id: "demo-video-sintel",
+    src: "https://media.w3.org/2010/05/sintel/trailer.mp4",
+    poster: "/images/hero.webp",
+    title: "Video review card demo three",
+    description: "Demo content showing a third video card in the testimonial loop.",
+  },
+];
+
 export const guidePreviews = [
   { id: "profile", category: "Preparation", title: "How to read your visa profile before applying" },
   { id: "documents", category: "Documents", title: "A calmer way to organize your supporting documents" },

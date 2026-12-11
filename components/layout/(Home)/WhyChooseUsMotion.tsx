@@ -28,7 +28,7 @@ export function WhyChooseUsMotion({ points }: { points: WhyChoosePoint[] }) {
 
   return (
     <motion.div
-      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
       initial={reduceMotion ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
@@ -41,13 +41,21 @@ export function WhyChooseUsMotion({ points }: { points: WhyChoosePoint[] }) {
             key={point.id}
             custom={index}
             variants={reveal}
-            className="rounded-sm border border-border bg-background p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-sm motion-reduce:transition-none"
+            className="group rounded-3xl border border-border/80 bg-card p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-float motion-reduce:transition-none sm:p-7"
           >
-            <div className="flex size-11 items-center justify-center rounded-sm bg-surface-soft text-primary" aria-hidden="true">
-              <Icon className="size-5" strokeWidth={1.8} />
+            <div className="flex items-center justify-between gap-3">
+              <div
+                className="flex size-12 items-center justify-center rounded-2xl bg-surface-soft text-primary transition-colors group-hover:bg-primary group-hover:text-white"
+                aria-hidden="true"
+              >
+                <Icon className="size-5" strokeWidth={1.8} />
+              </div>
+              <span className="text-xs font-semibold tracking-[0.14em] text-body/65">
+                0{index + 1}
+              </span>
             </div>
             <h3 className="mt-6 font-heading text-xl font-semibold tracking-tight text-heading">{point.title}</h3>
-            <p className="mt-3 text-sm leading-7 text-body">{point.description}</p>
+            <p className="mt-2.5 text-sm leading-7 text-body">{point.description}</p>
           </motion.article>
         );
       })}

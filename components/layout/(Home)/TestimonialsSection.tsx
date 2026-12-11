@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Play, Quote, Star } from "lucide-react";
 
 import { testimonials, type Testimonial } from "./landing-sections-data";
+import { VideoTestimonialsSlider } from "./VideoTestimonialsSlider";
 
 /* Split into two rows; the second row starts from the other end for variety */
 const half = Math.ceil(testimonials.length / 2);
@@ -82,6 +83,21 @@ export function TestimonialsSection() {
                 <MarqueeRow items={rowTwo} direction="right" duration={65} />
             </div>
 
+            <div className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6 md:px-8">
+                <div className="mx-auto mb-8 max-w-2xl text-center">
+                    <span className="inline-flex rounded-full bg-surface-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                        Video stories
+                    </span>
+                    <h3 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-heading sm:text-3xl">
+                        Hear directly from our travelers
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-body">
+                        Click any story below to watch in our video player.
+                    </p>
+                </div>
+                <VideoTestimonialsSlider />
+            </div>
+
             {/* Pause control (WCAG: moving content must be pausable) */}
             {!reduceMotion && (
                 <div className="mt-8 flex justify-center">
@@ -154,7 +170,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
     const rating = item.rating ?? 5;
 
     return (
-        <article className="relative me-4 flex w-[18.5rem] shrink-0 flex-col rounded-3xl border border-border/70 bg-background p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/10 sm:me-5 sm:w-[22rem] sm:p-7">
+        <article className="relative me-4 flex w-[18.5rem] shrink-0 flex-col rounded-3xl border border-border/80 bg-card p-6 shadow-xs transition-all duration-300 hover:border-primary/30 hover:shadow-float sm:me-5 sm:w-[22.5rem] sm:p-7">
             <Quote
                 aria-hidden="true"
                 className="absolute end-6 top-6 size-9 text-primary/10 sm:end-7 sm:top-7"
@@ -182,7 +198,9 @@ function TestimonialCard({ item }: { item: Testimonial }) {
                 <Avatar src={item.avatar} name={item.name} />
                 <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-heading">{item.name}</p>
-                    <p className="truncate text-xs text-body">{item.role}</p>
+                    <p className="mt-0.5 inline-flex max-w-full truncate rounded-full bg-surface-soft px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                        {item.role}
+                    </p>
                 </div>
             </footer>
         </article>

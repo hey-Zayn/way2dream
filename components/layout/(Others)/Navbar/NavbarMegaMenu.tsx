@@ -72,7 +72,7 @@ export function NavbarMegaMenu({
                       </p>
                     </div>
                     <Link
-                      href="/#services"
+                      href="/services"
                       onClick={onClose}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
@@ -87,7 +87,7 @@ export function NavbarMegaMenu({
                       return (
                         <Link
                           key={service.id}
-                          href="/#services"
+                          href={`/services/${service.id}`}
                           onClick={onClose}
                           className="group flex items-start gap-3.5 rounded-xl border border-transparent p-3 transition-colors hover:border-border/80 hover:bg-surface-soft/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
