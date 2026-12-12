@@ -6,6 +6,7 @@
  - CI build imported the contact route before email/Redis variables existed → provide non-secret CI build placeholders and keep real credentials in deployment environment settings.
 
 - `.gitignore` does not remove files already tracked by Git -> audit tracked files separately and remove only demonstrably unused starter assets/components.
+- 2026-12-13: Extending a shared discriminated union requires updating every exhaustive presentation map -> keep service icon themes and labels exhaustive so Vercel typechecks cannot drift behind service data.
 - 2026-11-29: A design-system refactor can preserve behavior by moving stateful map/list rendering behind one client island while keeping the section shell server-rendered.
 - 2026-11-29: Next 16 local Windows builds can fail before application validation when checkout path casing differs and a parent package-lock is discovered; verify the same build in Linux CI before changing application code.
 - 2026-11-30: Wizard step validation drifted from rendered fields, and browser-empty optional inputs failed regex schemas → keep `stepFields` colocated with visible step ownership and explicitly allow empty optional values at the schema boundary.

@@ -76,6 +76,34 @@ const themes: Record<ServiceIconName, Theme> = {
     focus: "has-[a:focus-visible]:ring-white",
     art: InterviewArt,
   },
+  // Visa-track cards reuse the closest preparation-stage visual treatment.
+  visit: {
+    card: "border border-border/70 bg-gradient-to-br from-primary/15 via-primary/[0.07] to-surface-soft",
+    title: "text-heading",
+    body: "text-body",
+    pill: lightPill,
+    circle: lightCircle,
+    focus: "has-[a:focus-visible]:ring-primary",
+    art: ProfileArt,
+  },
+  business: {
+    card: "border border-transparent bg-primary",
+    title: "text-primary-foreground",
+    body: "text-primary-foreground/80",
+    pill: "bg-background text-heading group-hover:bg-navy-900 group-hover:text-white",
+    circle: "bg-primary text-primary-foreground",
+    focus: "has-[a:focus-visible]:ring-background",
+    art: ApplicationArt,
+  },
+  family: {
+    card: "border border-transparent bg-navy-900",
+    title: "text-white",
+    body: "text-white/70",
+    pill: "bg-white/10 text-white ring-1 ring-white/15 group-hover:bg-primary group-hover:ring-primary",
+    circle: "bg-primary text-primary-foreground group-hover:bg-white group-hover:text-primary",
+    focus: "has-[a:focus-visible]:ring-white",
+    art: InterviewArt,
+  },
 };
 
 /** Small floating label shown on top of a card's photo */
@@ -84,6 +112,9 @@ const badges: Record<ServiceIconName, string> = {
   documents: "File prepared",
   application: "Appointment booked",
   interview: "Interview ready",
+  visit: "Travel plan reviewed",
+  business: "Business file reviewed",
+  family: "Sponsor file reviewed",
 };
 
 type ServicesMotionProps = {
