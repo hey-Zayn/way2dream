@@ -4,7 +4,7 @@ export type ServiceDetail = {
   id: string;
   slug: string;
   step: string;
-  icon: "assessment" | "application" | "documents" | "interview";
+  icon: "assessment" | "application" | "documents" | "interview" | "visit" | "business" | "family";
   title: string;
   tagline: string;
   description: string;
@@ -234,6 +234,171 @@ export const serviceDetails: ServiceDetail[] = [
         question: "Can Interview Preparations be booked on its own?",
         answer:
           "Yes. Even if you already submitted your application, you can book Interview Preparations before your embassy date.",
+      },
+    ],
+  },
+  {
+    id: "visit-visa",
+    slug: "visit-visa",
+    step: "05",
+    icon: "visit",
+    title: "Visit Visa",
+    tagline: "Tourism & short personal travel",
+    description:
+      "Structured preparation for tourism, holidays, and short personal trips with clear itineraries and strong home-country ties.",
+    overview:
+      "A successful Visit Visa file shows a genuine travel purpose, realistic funding, and clear reasons to return home. We help you structure your itinerary, bank statements, employment or business proof, and cover letter into one persuasive submission.",
+    heroImage: "/images/TW.webp",
+    deliverables: [
+      "Realistic day-by-day travel itinerary & hotel alignment",
+      "Personal bank statement & income framing",
+      "Employment leave or business ownership verification",
+      "Tailored Visit Visa cover letter and form handling",
+    ],
+    whoItIsFor: [
+      "Tourists and families planning short international holidays",
+      "First-time travelers building a clean travel history",
+      "Applicants who want their financial ties presented clearly",
+    ],
+    process: [
+      {
+        title: "Profile & travel review",
+        text: "We evaluate your destination, travel dates, budget, and employment or business profile.",
+      },
+      {
+        title: "Itinerary & financial pack",
+        text: "We organize hotel bookings, cover letter, bank statements, and home-ties proof.",
+      },
+      {
+        title: "Form & appointment submission",
+        text: "We complete your Visit Visa application and book your biometrics or embassy slot.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need confirmed flight tickets before applying for a Visit Visa?",
+        answer:
+          "Most embassies recommend flight reservations or planned itineraries rather than non-refundable paid tickets. We guide you on what your target country expects.",
+      },
+      {
+        question: "How much bank balance is required for a Visit Visa?",
+        answer:
+          "There is no single fixed amount—it depends on your destination, trip duration, and whether your income pattern matches your savings.",
+      },
+      {
+        question: "Can I apply for a Visit Visa if I am self-employed?",
+        answer:
+          "Yes. We help organize your business registration, tax returns, and active business bank statements to prove steady income.",
+      },
+    ],
+  },
+  {
+    id: "business-visa",
+    slug: "business-visa",
+    step: "06",
+    icon: "business",
+    title: "Business Visa",
+    tagline: "Conferences, meetings & trade travel",
+    description:
+      "Focused file preparation for conferences, trade fairs, and client meetings backed by company credentials and host invitations.",
+    overview:
+      "Business Visa officers look for a clear commercial link between your company and the host organization abroad. We align your invitation letter, company registration, tax history, and meeting schedule so your business purpose is unmistakable.",
+    heroImage: "/images/Visa.webp",
+    deliverables: [
+      "Host company invitation & event registration verification",
+      "Company profile, NTN/tax returns, and chamber records",
+      "Business cover letter explaining trip purpose & funding",
+      "Portal form handling, appointment booking, and interview prep",
+    ],
+    whoItIsFor: [
+      "Business owners and directors attending trade fairs or B2B meetings",
+      "Corporate executives traveling for conferences or partner visits",
+      "Companies sponsoring employee business travel abroad",
+    ],
+    process: [
+      {
+        title: "Commercial purpose audit",
+        text: "We review your host invitation, company role, and financial sponsorship arrangements.",
+      },
+      {
+        title: "Corporate file assembly",
+        text: "We structure company registration, tax records, bank statements, and the business cover letter.",
+      },
+      {
+        title: "Submission & interview prep",
+        text: "We finalize forms, book your appointment, and prepare you for business-focused questions.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What should a Business Visa invitation letter include?",
+        answer:
+          "It should state the host company's details, your full name and passport number, exact meeting or event dates, purpose of visit, and who covers travel expenses.",
+      },
+      {
+        question: "Can my company sponsor my Business Visa trip?",
+        answer:
+          "Yes. We help prepare the employer sponsorship letter alongside company bank statements and tax records.",
+      },
+      {
+        question: "Do you handle US B1 and Schengen Business Visas?",
+        answer:
+          "Yes. We support Business Visa preparation for the US, UK, Schengen, UAE, Canada, Australia, Japan, and Malaysia.",
+      },
+    ],
+  },
+  {
+    id: "family-visa",
+    slug: "family-visa",
+    step: "07",
+    icon: "family",
+    title: "Family Visa",
+    tagline: "Family visits & reunions abroad",
+    description:
+      "Clear documentation for visiting relatives or family reunions, aligning sponsor status, relationship proof, and accommodation.",
+    overview:
+      "Family Visa applications require both sides of the file to match—your own ties at home and your sponsor's legal status, accommodation, and invitation abroad. We organize relationship records, FRC documents, and sponsor evidence cleanly.",
+    heroImage: "/images/hero.webp",
+    deliverables: [
+      "Sponsor invitation letter & legal status verification",
+      "Relationship proof & Family Registration Certificate (FRC) check",
+      "Accommodation & financial support documentation",
+      "Complete application handling and interview preparation",
+    ],
+    whoItIsFor: [
+      "Parents, siblings, or relatives visiting family members abroad",
+      "Families traveling together for graduations, weddings, or reunions",
+      "Applicants needing clear sponsor-to-applicant financial framing",
+    ],
+    process: [
+      {
+        title: "Sponsor & applicant check",
+        text: "We review both your home-country profile and your family sponsor's status and invitation.",
+      },
+      {
+        title: "Relationship & support file",
+        text: "We align FRC/birth/marriage records, accommodation proof, and funding statements.",
+      },
+      {
+        title: "Application & appointment",
+        text: "We complete all forms, schedule your appointment, and brief you on likely questions.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What documents does my family sponsor need to provide?",
+        answer:
+          "Typically a signed invitation letter, passport/residence permit copy, proof of address or tenancy, and bank/tax statements if sponsoring expenses.",
+      },
+      {
+        question: "Can a family sponsor cover all my travel expenses?",
+        answer:
+          "Yes, though embassies still assess your own ties to your home country. We help present both clearly.",
+      },
+      {
+        question: "Can multiple family members apply together?",
+        answer:
+          "Yes. We coordinate linked applications and group appointments so family files remain consistent.",
       },
     ],
   },

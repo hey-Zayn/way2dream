@@ -74,20 +74,14 @@ export function DestinationHero({ destination }: DestinationSectionProps) {
           </div>
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-border/70 bg-linear-to-br from-brand-deep to-brand-bright shadow-float">
-            {destination.heroImage ? (
-              <Image
-                src={destination.heroImage}
-                alt={destination.heroImageAlt ?? `${destination.name} visa guidance`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-cover"
-              />
-            ) : (
-              <span className="absolute inset-0 flex items-center justify-center font-heading text-display font-semibold text-white/90">
-                {destination.code}
-              </span>
-            )}
+            <Image
+              src={destination.heroImage ?? "/images/Visa.webp"}
+              alt={destination.heroImageAlt ?? `${destination.name} visa guidance`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="object-cover"
+            />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-linear-to-t from-heading/60 via-transparent to-transparent"

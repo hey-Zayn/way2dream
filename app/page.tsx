@@ -17,7 +17,7 @@ import {
   RefusalRecoverySection,
   TeamSection,
 } from "@/components/layout/(Home)/LandingExtraSections";
-import { VisaTrackSections } from "@/features/landing";
+import { CountriesSection, VisaTrackSections } from "@/features/landing";
 import { PromoPopup } from "@/features/promo";
 
 export const metadata: Metadata = {
@@ -56,6 +56,7 @@ export default function Home() {
         <TestimonialsSection />
         <GuidesSection />
         <TeamSection />
+        <CountriesSection />
         <FaqSection />
         <FinalCtaSection />
       </main>

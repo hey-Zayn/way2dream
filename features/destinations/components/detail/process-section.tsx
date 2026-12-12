@@ -2,6 +2,8 @@ import type { DestinationSectionProps } from "../../types";
 
 export function ProcessSection({ destination }: DestinationSectionProps) {
   if (!destination.process?.length) return null;
+  const gridCols = destination.process.length >= 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
+
   return (
     <section className="py-16 sm:py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
@@ -9,7 +11,7 @@ export function ProcessSection({ destination }: DestinationSectionProps) {
         <h2 className="mt-3 font-heading text-h2 font-semibold tracking-tight text-heading">
           A clearer path from profile to preparation.
         </h2>
-        <ol className="mt-8 grid gap-5 md:grid-cols-3">
+        <ol className={`mt-8 grid gap-5 ${gridCols}`}>
           {destination.process.map((step, index) => (
             <li
               key={step.title}

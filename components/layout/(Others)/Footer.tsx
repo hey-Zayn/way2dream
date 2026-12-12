@@ -26,8 +26,9 @@ const serviceLinks = [
   { label: "Application & Appointment Handling", href: "/services/application-appointment-handling" },
   { label: "Supporting File Preparation", href: "/services/supporting-file-preparation" },
   { label: "Interview Preparations", href: "/services/interview-preparations" },
-  { label: "Visit, Business & Family Visas", href: "/visas" },
-  { label: "Consultation", href: "/book-appointment" },
+  { label: "Visit Visa", href: "/services/visit-visa" },
+  { label: "Business Visa", href: "/services/business-visa" },
+  { label: "Family Visa", href: "/services/family-visa" },
 ] as const;
 
 const destinationLinks = [

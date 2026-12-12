@@ -1,4 +1,11 @@
-export type ServiceIconName = "assessment" | "application" | "documents" | "interview";
+export type ServiceIconName =
+  | "assessment"
+  | "application"
+  | "documents"
+  | "interview"
+  | "visit"
+  | "business"
+  | "family";
 
 export type VisaService = {
   id: string;
@@ -33,5 +40,23 @@ export const visaServices: VisaService[] = [
     icon: "interview",
     title: "Interview Preparations",
     description: "Targeted 1-on-1 mock sessions to help you answer embassy questions clearly and confidently.",
+  },
+  {
+    id: "visit-visa",
+    icon: "visit",
+    title: "Visit Visa",
+    description: "Structured preparation for tourism, holidays, and short personal trips with strong home-country ties.",
+  },
+  {
+    id: "business-visa",
+    icon: "business",
+    title: "Business Visa",
+    description: "Focused file preparation for conferences, trade fairs, and client meetings backed by company records.",
+  },
+  {
+    id: "family-visa",
+    icon: "family",
+    title: "Family Visa",
+    description: "Clear documentation for family visits and reunions, aligning sponsor status and relationship proof.",
   },
 ];

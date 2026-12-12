@@ -31,7 +31,7 @@ export function ServicesHero() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-semibold">
           <span className="rounded-pill border border-white/25 bg-white/15 px-4 py-2 backdrop-blur-md">
-            4 core services
+            7 specialized services
           </span>
           <span className="rounded-pill border border-white/25 bg-white/15 px-4 py-2 backdrop-blur-md">
             Visit · Business · Family

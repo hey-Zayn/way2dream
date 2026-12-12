@@ -1,5 +1,15 @@
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, ClipboardCheck, FileCheck2, MessageSquare, UserCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  CheckCircle2,
+  ClipboardCheck,
+  FileCheck2,
+  MessageSquare,
+  Plane,
+  UserCheck,
+  Users,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Highlight, SectionHeader } from "@/components/ui/section-header";
 import { serviceDetails, type ServiceDetail } from "../data/services-data";
@@ -9,6 +19,9 @@ const icons: Record<ServiceDetail["icon"], typeof UserCheck> = {
   application: ClipboardCheck,
   documents: FileCheck2,
   interview: MessageSquare,
+  visit: Plane,
+  business: Briefcase,
+  family: Users,
 };
 
 export function ServiceBreakdownSection() {

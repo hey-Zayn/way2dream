@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Briefcase,
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
@@ -10,8 +11,10 @@ import {
   MessageCircle,
   MessageCircleMore,
   MessageSquare,
+  Plane,
   Plus,
   UserCheck,
+  Users,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -28,6 +31,9 @@ const icons: Record<ServiceDetail["icon"], typeof UserCheck> = {
   application: ClipboardCheck,
   documents: FileCheck2,
   interview: MessageSquare,
+  visit: Plane,
+  business: Briefcase,
+  family: Users,
 };
 
 export function ServiceDetailPage({ service }: { service: ServiceDetail }) {

@@ -1,5 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ClipboardCheck, FileCheck2, MessageSquare, UserCheck } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  ClipboardCheck,
+  FileCheck2,
+  MessageSquare,
+  Plane,
+  UserCheck,
+  Users,
+} from "lucide-react";
 import { Highlight } from "@/components/ui/section-header";
 import { visaServices, type ServiceIconName } from "./services-data";
 
@@ -8,6 +18,9 @@ const icons: Record<ServiceIconName, typeof UserCheck> = {
   application: ClipboardCheck,
   documents: FileCheck2,
   interview: MessageSquare,
+  visit: Plane,
+  business: Briefcase,
+  family: Users,
 };
 
 export function ServicesSection() {

@@ -5,10 +5,13 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
+  Briefcase,
   ClipboardCheck,
   FileCheck2,
   MessageSquare,
+  Plane,
   UserCheck,
+  Users,
 } from "lucide-react";
 import { visaServices, type ServiceIconName } from "@/components/layout/(Home)/services-data";
 import { VISA_DESTINATIONS } from "@/components/layout/(Home)/visa-categories-data";
@@ -32,6 +35,9 @@ const serviceIcons: Record<ServiceIconName, typeof UserCheck> = {
   application: ClipboardCheck,
   documents: FileCheck2,
   interview: MessageSquare,
+  visit: Plane,
+  business: Briefcase,
+  family: Users,
 };
 
 export function NavbarMegaMenu({
