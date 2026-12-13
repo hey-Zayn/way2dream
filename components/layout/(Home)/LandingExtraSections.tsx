@@ -55,18 +55,24 @@ const teamRoles = [
   {
     role: "Profile & Strategy Advisor",
     focus: "Profile & Document Assessment",
+    experience: "8+ yrs advisory",
+    specialties: ["Visit Visas", "Gap Review", "Home Ties"],
     description: "Evaluates travel history, financial standing, and home-country ties before you commit to an application.",
     avatar: "/images/a.png",
   },
   {
     role: "Documentation Specialist",
     focus: "Supporting File Preparation",
+    experience: "6+ yrs file prep",
+    specialties: ["Business Files", "Cover Letters", "Financials"],
     description: "Structures cover letters, itineraries, sponsor records, and financial summaries into one coherent file.",
     avatar: "/images/a.png",
   },
   {
     role: "Application & Interview Coach",
     focus: "Handling & Interview Preparations",
+    experience: "7+ yrs coaching",
+    specialties: ["Family Visas", "Appointments", "Mock Q&A"],
     description: "Manages portal forms, appointment slots, and 1-on-1 mock sessions for embassy interview readiness.",
     avatar: "/images/a.png",
   },
@@ -250,39 +256,79 @@ export function GuidesSection() {
 
 export function TeamSection() {
   return (
-    <section id="team" className="py-16 sm:py-24">
+    <section id="team" className="bg-surface-soft/60 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
-        <SectionHeader
-          eyebrow="Our advisory team"
-          title={
-            <>
-              Focused specialists behind <Highlight>every file</Highlight>
-            </>
-          }
-          description="Your application is handled by dedicated advisors across assessment, documentation, and interview readiness."
-        />
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeader
+            align="start"
+            className="mx-0"
+            eyebrow="Our advisory team"
+            title={
+              <>
+                Focused specialists behind <Highlight>every file</Highlight>
+              </>
+            }
+            description="Your application is handled by dedicated advisors across assessment, documentation, and interview readiness."
+          />
+          <Button asChild size="lg" className="shrink-0">
+            <Link href="/book-appointment">
+              <span>Meet with an advisor</span>
+              <ArrowRight className="ms-2 size-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {teamRoles.map((member) => (
             <Card
               key={member.role}
-              className="flex flex-col justify-between gap-0 border border-border/80 bg-card p-6 shadow-xs sm:p-7"
+              className="group flex flex-col justify-between overflow-hidden gap-0 border border-border/80 bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-float"
             >
               <div>
-                <div className="flex items-center gap-4">
-                  <div className="relative size-14 shrink-0 overflow-hidden rounded-full border border-border bg-surface-soft">
-                    <Image src={member.avatar} alt={member.role} fill sizes="56px" className="object-cover" />
+                <div className="flex items-center justify-between border-b border-border/60 bg-linear-to-r from-surface-soft via-surface-soft/60 to-primary/10 px-6 py-4">
+                  <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary shadow-2xs">
+                    {member.experience}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-heading">
+                    <ShieldCheck className="size-3.5 text-primary" aria-hidden="true" />
+                    <span>Verified advisor</span>
+                  </span>
+                </div>
+
+                <div className="p-6 sm:p-7">
+                  <div className="flex items-center gap-4">
+                    <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border-2 border-primary/20 bg-surface-soft shadow-xs">
+                      <Image src={member.avatar} alt={member.role} fill sizes="64px" className="object-cover" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{member.focus}</p>
+                      <h3 className="mt-1 font-heading text-lg font-semibold text-heading">{member.role}</h3>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{member.focus}</p>
-                    <h3 className="mt-1 font-heading text-lg font-semibold text-heading">{member.role}</h3>
+
+                  <p className="mt-5 text-sm leading-relaxed text-body">{member.description}</p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {member.specialties.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-surface-soft px-3 py-1 text-xs font-medium text-heading"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
-                <p className="mt-5 text-sm leading-relaxed text-body">{member.description}</p>
               </div>
-              <div className="mt-6 flex items-center gap-2 border-t border-border/70 pt-4 text-xs font-medium text-heading">
-                <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-                <span>1-on-1 profile-first guidance</span>
+
+              <div className="border-t border-border/60 px-6 py-4 sm:px-7">
+                <Link
+                  href="/book-appointment"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:text-primary-hover"
+                >
+                  <span>Book with this specialist</span>
+                  <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+                </Link>
               </div>
             </Card>
           ))}

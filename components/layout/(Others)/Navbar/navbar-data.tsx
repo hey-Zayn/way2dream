@@ -8,8 +8,7 @@ export type NavLink = {
  * unlike a bare "#section" which only works on the home page.
  */
 export const navLinks: readonly NavLink[] = [
-    { label: "Services", href: "/#services" },
+    { label: "Services", href: "/services" },
     { label: "Destinations", href: "/visas" },
-    { label: "Pricing", href: "/#pricing" },
     { label: "Contact", href: "/contact" },
 ];

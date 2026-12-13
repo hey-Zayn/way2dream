@@ -2,6 +2,7 @@
 - 2026-11-25: Keep local environment files, Next/Turbo output, test reports, and graphify output out of Git; explicitly allow checked-in `.env.example` files for safe configuration documentation.
 - 2026-11-25: Keep shared navigation in `components/layout/(Others)` and page-specific home sections in `components/layout/(Home)`; the root layout renders the reusable navbar globally.
 - 2026-11-25: The home hero uses the supplied travel image as a desktop right-side background visual with a semantic-token fade, a responsive mobile image fallback, and local Switzer font files from `public/Fonts`.
+- 2026-12-13: The booking hero reuses the local `public/images/hero.webp` travel artwork with a semantic surface gradient overlay so the left-aligned form introduction remains readable without adding a new image dependency.
 - 2026-11-25: Hero presentation uses a full small viewport height, unobstructed background artwork, and pill-shaped hero actions to match the approved visual direction.
 - 2026-11-26: TrustedBy uses a duplicated, gapless Framer Motion track translating -50% for a seamless right-to-left loop, with viewport-triggered staggered logo entrance and a static row for reduced-motion users.
 - 2026-11-26: Hero motion is limited to viewport-triggered opacity/translate reveals with staggered content; the layout and image remain stable, and reduced-motion users receive no entrance movement.

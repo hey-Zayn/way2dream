@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { Section } from "@/components/ui/section";
 import { Highlight } from "@/components/ui/section-header";
@@ -32,8 +33,20 @@ async function BookingWizardWithPrefill({ searchParams }: { searchParams: Search
 export default function BookAppointmentPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <main>
-      <Section tone="soft" className="pb-12 sm:pb-16">
-        <div className="max-w-3xl">
+      <Section tone="soft" className="relative isolate overflow-hidden pb-12 sm:pb-16">
+        <Image
+          src="/images/hero.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-surface-soft via-surface-soft/90 to-surface-soft/35"
+        />
+        <div className="relative z-10 max-w-3xl">
           <p className="inline-flex rounded-pill bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             Book appointment
           </p>
