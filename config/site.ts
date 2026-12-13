@@ -11,9 +11,9 @@ export const siteConfig: {
   offices: Office[];
 } = {
   name: "Way2Dream",
-  phone: "+92 300 1234567",
-  phoneHref: "tel:+923001234567",
-  email: "info@waytodreams.co.uk",
+  phone: "03111130129",
+  phoneHref: "tel:+923111130129",
+  email: "Info@waytodreams.co.uk",
   whatsappNumber: "03111130129",
   whatsappMessage: "Hello Way2Dream, I would like help with my visa plans.",
   hours: "Monday to Saturday",
